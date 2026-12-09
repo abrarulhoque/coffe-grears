@@ -25,6 +25,23 @@
   {%- endstyle -%}
 {%- endif -%}
 
+{%- style -%}
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} slideshow-component { position: relative; }
+    #shopify-section-{{ section.id }} .slideshow.banner { border-radius: 14px; overflow: hidden; }
+    #shopify-section-{{ section.id }} .slideshow__controls { position: absolute; inset: 0; display: block; background: transparent; border: 0; margin: 0; padding: 0; pointer-events: none; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-button { position: absolute; top: 50%; transform: translateY(-50%); width: 4.4rem; height: 4.4rem; border-radius: 50%; background: rgba(255,255,255,0.88); color: #1f2a44; pointer-events: auto; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-button--prev { left: 1.6rem; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-button--next { right: 1.6rem; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-counter { position: absolute; bottom: 1.6rem; left: 0; right: 0; display: flex; justify-content: center; pointer-events: auto; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-counter__link--dots .dot { background: transparent; border: 1px solid #fff; }
+    #shopify-section-{{ section.id }} .slideshow__controls .slider-counter__link--dots[aria-current='true'] .dot { background: #fff; }
+  }
+  #shopify-section-{{ section.id }} .banner__buttons .button { background: #f59e0b; color: #1f2a44; border-radius: 6px; font-weight: 700; }
+  #shopify-section-{{ section.id }} .banner__buttons .button::before, #shopify-section-{{ section.id }} .banner__buttons .button::after { display: none; }
+  #shopify-section-{{ section.id }} .banner__buttons .button:hover { background: #d97706; }
+{%- endstyle -%}
+
 <slideshow-component
   class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
   role="region"

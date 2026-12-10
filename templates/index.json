@@ -45,10 +45,29 @@
             "text_alignment_mobile": "center",
             "color_scheme": "scheme-1"
           }
+        },
+        "slide_b2x7k1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Coffee_Gears_Hero_Banner.webp",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "Buy now | اشتر الآن",
+            "link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "bottom-left",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
         }
       },
       "block_order": [
-        "slide_myq9f9"
+        "slide_myq9f9",
+        "slide_b2x7k1"
       ],
       "name": "t:sections.slideshow.presets.name",
       "settings": {
@@ -143,7 +162,7 @@
       "name": "Category Grid",
       "settings": {
         "title": "Shop by Category",
-        "heading_size": "h2",
+        "heading_size": "h1",
         "color_scheme": "",
         "padding_top": 36,
         "padding_bottom": 36
@@ -269,7 +288,6 @@
     },
     "featured_collection_TbWhk3": {
       "type": "featured-collection",
-      "disabled": true,
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "1zpresso-1",
@@ -400,7 +418,6 @@
         "education_guide_DjFFFX",
         "education_guide_PJ7XmB"
       ],
-      "disabled": true,
       "name": "Education Guides",
       "settings": {
         "title": "Mini Brew Guides",

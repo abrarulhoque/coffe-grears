@@ -16,21 +16,42 @@
       "settings": {}
     },
     "footer": {
-      "type": "footer",
+      "type": "cg-footer",
+      "blocks": {
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "logo": "shopify://shop_images/Gear_Engine_Logo_1.png",
+            "logo_white": true,
+            "logo_width": 200,
+            "about": "Premium coffee tools in Kuwait. | أدوات القهوة المختصة في الكويت."
+          }
+        },
+        "shop": {
+          "type": "links",
+          "settings": {
+            "heading": "Shop | تسوّق",
+            "menu": "header-menu"
+          }
+        },
+        "help": {
+          "type": "links",
+          "settings": {
+            "heading": "Help | مساعدة",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": ["brand", "shop", "help"],
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our Emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "footer_menu": "footer",
+        "bg_color": "#111111",
+        "text_color": "#e9e9e9",
+        "heading_color": "#ffffff",
+        "accent_color": "#f97316",
+        "button_text_color": "#111111",
         "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "show_newsletter": true,
+        "copyright": "Coffee Gears"
       }
     }
   },

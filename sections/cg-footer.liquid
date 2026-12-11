@@ -1,0 +1,188 @@
+{%- liquid
+  assign bg = section.settings.bg_color
+  assign fg = section.settings.text_color
+  assign accent = section.settings.accent_color
+-%}
+{%- style -%}
+  #cg-footer-{{ section.id }} { background: {{ bg }}; color: {{ fg }}; margin-top: {{ section.settings.margin_top }}px; }
+  #cg-footer-{{ section.id }} a { color: inherit; text-decoration: none; }
+  #cg-footer-{{ section.id }} a:hover { color: {{ accent }}; }
+  #cg-footer-{{ section.id }} .cgf__wrap { max-width: 120rem; margin: 0 auto; padding: 0 2rem; }
+  #cg-footer-{{ section.id }} .cgf__news { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between; padding: 4rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  #cg-footer-{{ section.id }} .cgf__news h2 { margin: 0 0 .6rem; font-size: 2.6rem; line-height: 1.2; color: {{ section.settings.heading_color }}; }
+  #cg-footer-{{ section.id }} .cgf__news p { margin: 0; opacity: .75; font-size: 1.5rem; }
+  #cg-footer-{{ section.id }} .cgf__form { display: flex; gap: .6rem; padding: .6rem; border-radius: 999px; background: rgba(255,255,255,.1); width: 100%; max-width: 44rem; box-sizing: border-box; }
+  #cg-footer-{{ section.id }} .cgf__form input { flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; font-size: 1.5rem; padding: 0 1.4rem; outline: none; box-shadow: none; }
+  #cg-footer-{{ section.id }} .cgf__form input::placeholder { color: rgba(255,255,255,.6); }
+  #cg-footer-{{ section.id }} .cgf__form button { border: 0; cursor: pointer; border-radius: 999px; padding: 1.2rem 2.4rem; font-weight: 700; font-size: 1.5rem; background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
+  #cg-footer-{{ section.id }} .cgf__msg { width: 100%; font-size: 1.4rem; margin: 0; }
+  #cg-footer-{{ section.id }} .cgf__cols { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); gap: 4rem; padding: 4.5rem 0; }
+  #cg-footer-{{ section.id }} .cgf__col h3 { margin: 0 0 1.6rem; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; color: {{ section.settings.heading_color }}; }
+  #cg-footer-{{ section.id }} .cgf__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; font-size: 1.5rem; opacity: .88; }
+  #cg-footer-{{ section.id }} .cgf__col p { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.6; opacity: .88; }
+  #cg-footer-{{ section.id }} .cgf__logo { display: block; max-width: 100%; }
+  #cg-footer-{{ section.id }} .cgf__logo img { display: block; width: 100%; height: auto; }
+  #cg-footer-{{ section.id }} .cgf__social { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  #cg-footer-{{ section.id }} .cgf__social a { width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+  #cg-footer-{{ section.id }} .cgf__social a:hover { background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
+  #cg-footer-{{ section.id }} .cgf__social svg { width: 2rem; height: 2rem; fill: currentColor; }
+  #cg-footer-{{ section.id }} .cgf__bottom { border-top: 1px solid rgba(255,255,255,.14); padding: 2.2rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; justify-content: space-between; font-size: 1.3rem; opacity: .8; }
+  #cg-footer-{{ section.id }} .cgf__legal { display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
+  #cg-footer-{{ section.id }} .cgf__bottom p { margin: 0; }
+  @media screen and (max-width: 989px) {
+    #cg-footer-{{ section.id }} .cgf__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+    #cg-footer-{{ section.id }} .cgf__col--brand { grid-column: 1 / -1; }
+  }
+  @media screen and (max-width: 749px) {
+    #cg-footer-{{ section.id }} .cgf__news h2 { font-size: 2.2rem; }
+  }
+{%- endstyle -%}
+
+<footer id="cg-footer-{{ section.id }}" class="cgf">
+  <div class="cgf__wrap">
+    {%- if section.settings.show_newsletter -%}
+      <div class="cgf__news">
+        <div>
+          {%- if section.settings.news_heading != blank -%}<h2>{{ section.settings.news_heading }}</h2>{%- endif -%}
+          {%- if section.settings.news_text != blank -%}<p>{{ section.settings.news_text }}</p>{%- endif -%}
+        </div>
+        {%- form 'customer', id: 'CGFooterNewsletter', style: 'width:100%;max-width:44rem' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="cgf__form">
+            <input type="email" name="contact[email]" required autocomplete="email" placeholder="{{ section.settings.news_placeholder | escape }}" aria-label="{{ section.settings.news_placeholder | escape }}" value="{{ form.email }}">
+            <button type="submit">{{ section.settings.news_button }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="cgf__msg" style="margin-top:1rem">{{ section.settings.news_success }}</p>
+          {%- elsif form.errors -%}
+            <p class="cgf__msg" style="margin-top:1rem">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <div class="cgf__cols">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'brand' -%}
+            <div class="cgf__col cgf__col--brand" {{ block.shopify_attributes }}>
+              {%- if block.settings.logo != blank -%}
+                <a class="cgf__logo" href="{{ routes.root_url }}" style="width:{{ block.settings.logo_width }}px{% if block.settings.logo_white %};filter:brightness(0) invert(1){% endif %}">{{ block.settings.logo | image_url: width: 600 | image_tag: loading: 'lazy', alt: shop.name }}</a>
+              {%- endif -%}
+              {%- if block.settings.about != blank -%}<p style="margin-top:1.4rem">{{ block.settings.about }}</p>{%- endif -%}
+              <div class="cgf__social">
+                {%- if block.settings.instagram != blank -%}<a href="{{ block.settings.instagram }}" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm5.2-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></a>{%- endif -%}
+                {%- if block.settings.tiktok != blank -%}<a href="{{ block.settings.tiktok }}" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>{%- endif -%}
+                {%- if block.settings.whatsapp != blank -%}<a href="{{ block.settings.whatsapp }}" aria-label="WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>{%- endif -%}
+                {%- if block.settings.facebook != blank -%}<a href="{{ block.settings.facebook }}" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V13h2.7v8z"/></svg></a>{%- endif -%}
+                {%- if block.settings.x != blank -%}<a href="{{ block.settings.x }}" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.2 3h3l-6.6 7.5L22.4 21h-6.1l-4.8-6.3L6 21H3l7-8L2.6 3h6.3l4.3 5.7zm-1 16.2h1.7L7.9 4.7H6.1z"/></svg></a>{%- endif -%}
+                {%- if block.settings.youtube != blank -%}<a href="{{ block.settings.youtube }}" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>{%- endif -%}
+              </div>
+            </div>
+          {%- when 'links' -%}
+            <div class="cgf__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading }}</h3>{%- endif -%}
+              {%- if block.settings.menu != blank -%}
+                <ul>
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- when 'contact' -%}
+            <div class="cgf__col" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading }}</h3>{%- endif -%}
+              {%- if block.settings.phone != blank -%}<p><a href="tel:{{ block.settings.phone | remove: ' ' }}">{{ block.settings.phone }}</a>{% if block.settings.phone_note != blank %} · {{ block.settings.phone_note }}{% endif %}</p>{%- endif -%}
+              {%- if block.settings.address != blank -%}<p>{{ block.settings.address }}{% if block.settings.map_link != blank %}<br><a href="{{ block.settings.map_link }}" target="_blank" rel="noopener" style="text-decoration:underline">{{ block.settings.map_label }}</a>{% endif %}</p>{%- endif -%}
+              {%- if block.settings.hours != blank -%}<p>{{ block.settings.hours }}</p>{%- endif -%}
+              {%- if block.settings.email != blank -%}<p><a href="mailto:{{ block.settings.email }}">{{ block.settings.email }}</a></p>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="cgf__bottom">
+      <div>
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}</p>
+        {%- if section.settings.legal_line != blank -%}<p style="margin-top:.4rem">{{ section.settings.legal_line }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.legal_menu != blank -%}
+        <div class="cgf__legal">
+          {%- for link in section.settings.legal_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer (editable)",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#e9e9e9" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent (button, hover)", "default": "#f97316" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#111111" },
+    { "type": "range", "id": "margin_top", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space above footer", "default": 0 },
+    { "type": "header", "content": "Newsletter band" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter band", "default": true },
+    { "type": "text", "id": "news_heading", "label": "Heading", "default": "Join Coffee Gears | انضم إلى كوفي جيرز" },
+    { "type": "text", "id": "news_text", "label": "Text", "default": "New gear and offers first. | أحدث المعدات والعروض أولاً." },
+    { "type": "text", "id": "news_placeholder", "label": "Email field text", "default": "Email | البريد الإلكتروني" },
+    { "type": "text", "id": "news_button", "label": "Button text", "default": "Subscribe | اشترك" },
+    { "type": "text", "id": "news_success", "label": "Thank-you message", "default": "Thanks for subscribing! | شكراً لاشتراكك!" },
+    { "type": "header", "content": "Bottom bar" },
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Coffee Gears" },
+    { "type": "text", "id": "legal_line", "label": "Extra line (company, licence number)", "info": "Optional. Leave empty to hide." },
+    { "type": "link_list", "id": "legal_menu", "label": "Policy links menu", "info": "Pick a menu in Content > Menus." }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand + social",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "checkbox", "id": "logo_white", "label": "Turn dark logo white", "default": true },
+        { "type": "range", "id": "logo_width", "min": 80, "max": 320, "step": 10, "unit": "px", "label": "Logo width", "default": 200 },
+        { "type": "textarea", "id": "about", "label": "About text" },
+        { "type": "header", "content": "Social links (empty = hidden)" },
+        { "type": "url", "id": "instagram", "label": "Instagram" },
+        { "type": "url", "id": "tiktok", "label": "TikTok" },
+        { "type": "url", "id": "whatsapp", "label": "WhatsApp link", "info": "Format: https://wa.me/965XXXXXXXX" },
+        { "type": "url", "id": "facebook", "label": "Facebook" },
+        { "type": "url", "id": "x", "label": "X (Twitter)" },
+        { "type": "url", "id": "youtube", "label": "YouTube" }
+      ]
+    },
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop | تسوّق" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact column",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Contact | تواصل معنا" },
+        { "type": "text", "id": "phone", "label": "Phone" },
+        { "type": "text", "id": "phone_note", "label": "Note next to phone", "default": "WhatsApp & call" },
+        { "type": "textarea", "id": "address", "label": "Address" },
+        { "type": "url", "id": "map_link", "label": "Google Maps link" },
+        { "type": "text", "id": "map_label", "label": "Maps link text", "default": "Open in Maps | افتح الخريطة" },
+        { "type": "text", "id": "hours", "label": "Hours / delivery line" },
+        { "type": "text", "id": "email", "label": "Email" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Footer (editable)" }]
+}
+{% endschema %}

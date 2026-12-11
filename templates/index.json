@@ -288,6 +288,7 @@
     },
     "featured_collection_TbWhk3": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "1zpresso-1",

@@ -24,7 +24,13 @@
             "logo": "shopify://shop_images/Gear_Engine_Logo_1.png",
             "logo_white": true,
             "logo_width": 200,
-            "about": "Premium coffee tools in Kuwait. | أدوات القهوة المختصة في الكويت."
+            "about": "Premium coffee tools in Kuwait",
+            "instagram": "",
+            "tiktok": "",
+            "whatsapp": "",
+            "facebook": "",
+            "x": "",
+            "youtube": ""
           }
         },
         "shop": {
@@ -42,7 +48,11 @@
           }
         }
       },
-      "block_order": ["brand", "shop", "help"],
+      "block_order": [
+        "brand",
+        "shop",
+        "help"
+      ],
       "settings": {
         "bg_color": "#111111",
         "text_color": "#e9e9e9",
@@ -51,7 +61,14 @@
         "button_text_color": "#111111",
         "margin_top": 0,
         "show_newsletter": true,
-        "copyright": "Coffee Gears"
+        "news_heading": "Join Coffee Gears | انضم إلى كوفي جيرز",
+        "news_text": "New gear and offers first. | أحدث المعدات والعروض أولاً.",
+        "news_placeholder": "Email | البريد الإلكتروني",
+        "news_button": "Subscribe | اشترك",
+        "news_success": "Thanks for subscribing! | شكراً لاشتراكك!",
+        "copyright": "Coffee Gears",
+        "legal_line": "",
+        "legal_menu": ""
       }
     }
   },

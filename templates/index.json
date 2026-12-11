@@ -28,6 +28,24 @@
     "slideshow_9KWh8y": {
       "type": "slideshow",
       "blocks": {
+        "slide_HLpp4U": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Coffee_Gears_Hero_Banner.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "Image slide",
+            "heading_size": "h1",
+            "subheading": "Tell your brand's story through images",
+            "button_label": "Button label",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": true,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
         "slide_myq9f9": {
           "type": "slide",
           "settings": {
@@ -66,6 +84,7 @@
         }
       },
       "block_order": [
+        "slide_HLpp4U",
         "slide_myq9f9",
         "slide_b2x7k1"
       ],

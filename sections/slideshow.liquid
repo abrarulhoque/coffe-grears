@@ -40,6 +40,14 @@
   #shopify-section-{{ section.id }} .banner__buttons .button { background: #f97316; color: #111111; border-radius: 6px; font-weight: 700; }
   #shopify-section-{{ section.id }} .banner__buttons .button::before, #shopify-section-{{ section.id }} .banner__buttons .button::after { display: none; }
   #shopify-section-{{ section.id }} .banner__buttons .button:hover { background: #ea580c; }
+  #Slider-{{ section.id }} .slideshow__slide { position: relative; aspect-ratio: 2400 / 1029; min-height: 0; }
+  #Slider-{{ section.id }} .banner__media { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; }
+  #Slider-{{ section.id }} .banner__media img { width: 100%; height: 100%; object-fit: cover; position: static; }
+  #Slider-{{ section.id }} .slideshow__text-wrapper { display: none; }
+  #Slider-{{ section.id }} .slideshow__slide-link { position: absolute; inset: 0; z-index: 2; display: block; }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .slideshow.banner { border-radius: 10px; overflow: hidden; }
+  }
 {%- endstyle -%}
 
 <slideshow-component
@@ -175,6 +183,9 @@
             {%- endif -%}
           {%- endif -%}
         </div>
+        {%- if block.settings.link != blank -%}
+          <a class="slideshow__slide-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.button_label | default: section.settings.accessibility_info | escape }}"></a>
+        {%- endif -%}
         <div class="slideshow__text-wrapper banner__content banner__content--{{ block.settings.box_align }} page-width{% if block.settings.show_text_box == false %} banner--desktop-transparent{% endif %}{% if settings.animations_reveal_on_scroll and forloop.index == 1 %} scroll-trigger animate--slide-in{% endif %}">
           <div class="slideshow__text banner__box content-container content-container--full-width-mobile color-{{ block.settings.color_scheme }} gradient slideshow__text--{{ block.settings.text_alignment }} slideshow__text-mobile--{{ block.settings.text_alignment_mobile }}">
             {%- if block.settings.heading != blank -%}

@@ -4,33 +4,33 @@
 {%- style -%}
   #cgq-{{ section.id }} { --cgq-accent: {{ s.accent_color }}; --cgq-accent-text: {{ s.accent_text_color }}; --cgq-bg: {{ s.bg_color }}; --cgq-text: {{ s.text_color }}; }
   #cgq-{{ section.id }}-wrap { padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px; }
-  #cgq-{{ section.id }} { background: var(--cgq-bg); color: var(--cgq-text); border-radius: 14px; padding: 3.2rem 2rem; text-align: center; position: relative; }
-  #cgq-{{ section.id }} h2 { margin: 0; font-size: 2.6rem; line-height: 1.25; }
-  #cgq-{{ section.id }} .cgq__meta { margin: .6rem 0 0; opacity: .65; font-size: 1.4rem; }
-  #cgq-{{ section.id }} .cgq__q { margin: 2.4rem 0 1.6rem; font-size: 1.8rem; font-weight: 600; }
-  #cgq-{{ section.id }} .cgq__hint { margin: -1rem 0 1.6rem; opacity: .65; font-size: 1.3rem; }
-  #cgq-{{ section.id }} .cgq__choices { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; max-width: 90rem; margin: 0 auto; }
-  #cgq-{{ section.id }} .cgq__chip { flex: 1 1 18rem; max-width: 28rem; background: #fff; color: var(--cgq-text); border: 1.5px solid rgba(0,0,0,.14); border-radius: 12px; padding: 1.4rem 1.2rem; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: .4rem; align-items: center; justify-content: center; transition: border-color .15s, box-shadow .15s, background .15s; }
+  #cgq-{{ section.id }} { background: var(--cgq-bg); color: var(--cgq-text); border-radius: 14px; padding: 2rem 1.6rem; text-align: center; position: relative; }
+  #cgq-{{ section.id }} h2 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
+  #cgq-{{ section.id }} .cgq__meta { margin: .3rem 0 0; opacity: .65; font-size: 1.2rem; }
+  #cgq-{{ section.id }} .cgq__q { margin: 1.4rem 0 1rem; font-size: 1.5rem; font-weight: 600; }
+  #cgq-{{ section.id }} .cgq__hint { margin: -.4rem 0 1rem; opacity: .65; font-size: 1.2rem; }
+  #cgq-{{ section.id }} .cgq__choices { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; max-width: 64rem; margin: 0 auto; }
+  #cgq-{{ section.id }} .cgq__chip { flex: 1 1 14rem; max-width: 20rem; background: #fff; color: var(--cgq-text); border: 1.5px solid rgba(0,0,0,.14); border-radius: 10px; padding: 1rem .8rem; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: .4rem; align-items: center; justify-content: center; transition: border-color .15s, box-shadow .15s, background .15s; }
   #cgq-{{ section.id }} .cgq__chip:hover { border-color: var(--cgq-accent); }
   #cgq-{{ section.id }} .cgq__chip[aria-pressed="true"] { border-color: var(--cgq-accent); background: var(--cgq-accent); color: var(--cgq-accent-text); }
-  #cgq-{{ section.id }} .cgq__chip b { font-size: 1.6rem; }
-  #cgq-{{ section.id }} .cgq__chip span { font-size: 1.25rem; opacity: .7; }
-  #cgq-{{ section.id }} .cgq__next { margin-top: 2rem; width: 100%; max-width: 40rem; border: 0; border-radius: 10px; padding: 1.4rem; font-size: 1.6rem; font-weight: 700; cursor: pointer; background: var(--cgq-accent); color: var(--cgq-accent-text); }
+  #cgq-{{ section.id }} .cgq__chip b { font-size: 1.4rem; }
+  #cgq-{{ section.id }} .cgq__chip span { font-size: 1.1rem; opacity: .7; }
+  #cgq-{{ section.id }} .cgq__next { margin-top: 1.4rem; width: 100%; max-width: 28rem; border: 0; border-radius: 10px; padding: 1rem; font-size: 1.4rem; font-weight: 700; cursor: pointer; background: var(--cgq-accent); color: var(--cgq-accent-text); }
   #cgq-{{ section.id }} .cgq__next:disabled { background: #cfcfcf; color: #fff; cursor: not-allowed; }
-  #cgq-{{ section.id }} .cgq__reset { position: absolute; top: 1.2rem; right: 1.4rem; width: 4rem; height: 4rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); background: #fff; font-size: 2rem; cursor: pointer; }
+  #cgq-{{ section.id }} .cgq__reset { position: absolute; top: 1rem; right: 1rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); background: #fff; font-size: 1.6rem; cursor: pointer; }
   #cgq-{{ section.id }} .cgq__results { display: flex; gap: 1.6rem; overflow-x: auto; padding: .4rem .4rem 1.2rem; scroll-snap-type: x mandatory; text-align: center; }
-  #cgq-{{ section.id }} .cgq__card { flex: 0 0 22rem; scroll-snap-align: start; background: #fff; border-radius: 12px; padding: 1rem 1rem 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+  #cgq-{{ section.id }} .cgq__card { flex: 0 0 15rem; scroll-snap-align: start; background: #fff; border-radius: 10px; padding: .8rem .8rem 1rem; display: flex; flex-direction: column; gap: .8rem; }
   #cgq-{{ section.id }} .cgq__card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; background: #eee; }
-  #cgq-{{ section.id }} .cgq__card a.t { color: inherit; text-decoration: none; font-size: 1.4rem; font-weight: 600; line-height: 1.35; }
-  #cgq-{{ section.id }} .cgq__card .p { font-size: 1.4rem; opacity: .8; margin-top: auto; }
-  #cgq-{{ section.id }} .cgq__card button, #cgq-{{ section.id }} .cgq__card .b { border: 0; border-radius: 8px; padding: 1.1rem; background: var(--cgq-text); color: #fff; font-weight: 700; font-size: 1.3rem; cursor: pointer; text-decoration: none; display: block; }
-  #cgq-{{ section.id }} .cgq__empty { font-size: 1.6rem; padding: 2rem 1rem; }
+  #cgq-{{ section.id }} .cgq__card a.t { color: inherit; text-decoration: none; font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+  #cgq-{{ section.id }} .cgq__card .p { font-size: 1.2rem; opacity: .8; margin-top: auto; }
+  #cgq-{{ section.id }} .cgq__card button, #cgq-{{ section.id }} .cgq__card .b { border: 0; border-radius: 8px; padding: .9rem; background: var(--cgq-text); color: #fff; font-weight: 700; font-size: 1.2rem; cursor: pointer; text-decoration: none; display: block; }
+  #cgq-{{ section.id }} .cgq__empty { font-size: 1.4rem; padding: 1.4rem 1rem; }
   #cgq-{{ section.id }} [hidden] { display: none !important; }
   @media screen and (max-width: 749px) {
-    #cgq-{{ section.id }} { padding: 2.6rem 1.4rem; }
-    #cgq-{{ section.id }} h2 { font-size: 2.1rem; }
-    #cgq-{{ section.id }} .cgq__chip { flex: 1 1 100%; max-width: none; }
-    #cgq-{{ section.id }} .cgq__card { flex-basis: 17rem; }
+    #cgq-{{ section.id }} { padding: 1.8rem 1.2rem; }
+    #cgq-{{ section.id }} h2 { font-size: 1.7rem; }
+    #cgq-{{ section.id }} .cgq__chip { flex: 1 1 100%; max-width: none; padding: .8rem; }
+    #cgq-{{ section.id }} .cgq__card { flex-basis: 14rem; }
   }
 {%- endstyle -%}
 
@@ -227,46 +227,46 @@
   "name": "Coffee finder quiz",
   "settings": [
     { "type": "header", "content": "Intro" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your new favorite coffee in 30 seconds | اعثر على قهوتك المفضلة في 30 ثانية" },
-    { "type": "text", "id": "subheading", "label": "Small line", "default": "2 quick questions | سؤالان سريعان" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your new favorite coffee in 30 seconds" },
+    { "type": "text", "id": "subheading", "label": "Small line", "default": "2 quick questions" },
     { "type": "header", "content": "Question 1 (brew method)" },
-    { "type": "text", "id": "q1_text", "label": "Question", "default": "What kind of coffee do you brew? | ما نوع القهوة التي تحضّرها؟" },
-    { "type": "text", "id": "q1_a_label", "label": "Option 1 title", "default": "Filter | فلتر" },
-    { "type": "text", "id": "q1_a_desc", "label": "Option 1 text", "default": "V60, Chemex, Kalita and more… | في60، كيميكس، كاليتا…" },
-    { "type": "text", "id": "q1_b_label", "label": "Option 2 title", "default": "Espresso | إسبريسو" },
-    { "type": "text", "id": "q1_b_desc", "label": "Option 2 text", "default": "Espresso, Americano, Latte… | إسبريسو، أمريكانو، لاتيه…" },
-    { "type": "text", "id": "q1_c_label", "label": "Option 3 title", "default": "I don't know | لا أعرف" },
+    { "type": "text", "id": "q1_text", "label": "Question", "default": "What kind of coffee do you brew?" },
+    { "type": "text", "id": "q1_a_label", "label": "Option 1 title", "default": "Filter" },
+    { "type": "text", "id": "q1_a_desc", "label": "Option 1 text", "default": "V60, Chemex, Kalita and more…" },
+    { "type": "text", "id": "q1_b_label", "label": "Option 2 title", "default": "Espresso" },
+    { "type": "text", "id": "q1_b_desc", "label": "Option 2 text", "default": "Espresso, Americano, Latte…" },
+    { "type": "text", "id": "q1_c_label", "label": "Option 3 title", "default": "I don't know" },
     { "type": "header", "content": "Question 2 (flavour notes)" },
-    { "type": "text", "id": "q2_title", "label": "Title", "default": "Almost there | اقتربنا" },
-    { "type": "text", "id": "q2_text", "label": "Question", "default": "What notes do you prefer? | ما النكهات التي تفضّلها؟" },
-    { "type": "text", "id": "q2_hint", "label": "Hint", "default": "Select all that apply | اختر ما يناسبك" },
-    { "type": "text", "id": "q2_any_label", "label": "'Don't know' button", "default": "I don't know | لا أعرف" },
-    { "type": "text", "id": "q2_1_label", "label": "Note 1 title", "default": "Nutty or Cocoa | مكسرات أو كاكاو" },
-    { "type": "text", "id": "q2_1_desc", "label": "Note 1 text", "default": "chocolate, nuts | شوكولاتة، مكسرات" },
+    { "type": "text", "id": "q2_title", "label": "Title", "default": "Almost there" },
+    { "type": "text", "id": "q2_text", "label": "Question", "default": "What notes do you prefer?" },
+    { "type": "text", "id": "q2_hint", "label": "Hint", "default": "Select all that apply" },
+    { "type": "text", "id": "q2_any_label", "label": "'Don't know' button", "default": "I don't know" },
+    { "type": "text", "id": "q2_1_label", "label": "Note 1 title", "default": "Nutty or Cocoa" },
+    { "type": "text", "id": "q2_1_desc", "label": "Note 1 text", "default": "chocolate, nuts" },
     { "type": "textarea", "id": "q2_1_keywords", "label": "Note 1 words to look for in product text", "info": "Separate with commas. Products whose title or description contain any word match.", "default": "nut, hazelnut, almond, peanut, chocolate, cocoa, cacao, مكسرات, شوكولاتة, كاكاو, لوز, بندق" },
-    { "type": "text", "id": "q2_2_label", "label": "Note 2 title", "default": "Sweet | حلو" },
-    { "type": "text", "id": "q2_2_desc", "label": "Note 2 text", "default": "vanilla, caramel, honey | فانيليا، كراميل، عسل" },
+    { "type": "text", "id": "q2_2_label", "label": "Note 2 title", "default": "Sweet" },
+    { "type": "text", "id": "q2_2_desc", "label": "Note 2 text", "default": "vanilla, caramel, honey" },
     { "type": "textarea", "id": "q2_2_keywords", "label": "Note 2 words", "default": "vanilla, sugar, honey, caramel, toffee, syrup, marshmallow, molasses, فانيليا, سكر, عسل, كراميل" },
-    { "type": "text", "id": "q2_3_label", "label": "Note 3 title", "default": "Floral | زهري" },
-    { "type": "text", "id": "q2_3_desc", "label": "Note 3 text", "default": "roses, jasmine, black tea | ورد، ياسمين، شاي" },
+    { "type": "text", "id": "q2_3_label", "label": "Note 3 title", "default": "Floral" },
+    { "type": "text", "id": "q2_3_desc", "label": "Note 3 text", "default": "roses, jasmine, black tea" },
     { "type": "textarea", "id": "q2_3_keywords", "label": "Note 3 words", "default": "floral, flower, rose, jasmine, tea, bergamot, lavender, hibiscus, زهر, ورد, ياسمين, شاي, برغموت" },
-    { "type": "text", "id": "q2_4_label", "label": "Note 4 title", "default": "Fruity | فواكه" },
-    { "type": "text", "id": "q2_4_desc", "label": "Note 4 text", "default": "berries, citrus, stone fruit | توت، حمضيات، فاكهة" },
+    { "type": "text", "id": "q2_4_label", "label": "Note 4 title", "default": "Fruity" },
+    { "type": "text", "id": "q2_4_desc", "label": "Note 4 text", "default": "berries, citrus, stone fruit" },
     { "type": "textarea", "id": "q2_4_keywords", "label": "Note 4 words", "default": "berry, berries, fruit, citrus, peach, apricot, apple, orange, lemon, plum, cherry, grape, mango, papaya, pineapple, raspberry, strawberry, blueberry, توت, فاكهة, خوخ, برتقال, تفاح, مشمش, كرز, عنب, مانجو" },
-    { "type": "text", "id": "q2_5_label", "label": "Note 5 title", "default": "Sour or Fermented | حامض أو مخمّر" },
-    { "type": "text", "id": "q2_5_desc", "label": "Note 5 text", "default": "winey, tart, overripe | نبيذي، لاذع" },
+    { "type": "text", "id": "q2_5_label", "label": "Note 5 title", "default": "Sour or Fermented" },
+    { "type": "text", "id": "q2_5_desc", "label": "Note 5 text", "default": "winey, tart, overripe" },
     { "type": "textarea", "id": "q2_5_keywords", "label": "Note 5 words", "default": "sour, ferment, overripe, winey, wine, funky, tart, حامض, مخمر" },
     { "type": "text", "id": "q2_6_label", "label": "Note 6 title (leave empty to hide)" },
     { "type": "text", "id": "q2_6_desc", "label": "Note 6 text" },
     { "type": "textarea", "id": "q2_6_keywords", "label": "Note 6 words" },
-    { "type": "text", "id": "next_label", "label": "Next button", "default": "Next | التالي" },
+    { "type": "text", "id": "next_label", "label": "Next button", "default": "Next" },
     { "type": "header", "content": "Results" },
-    { "type": "text", "id": "result_title", "label": "Title", "default": "Recommended for you | مختارة لك" },
-    { "type": "text", "id": "empty_text", "label": "Text when nothing matches", "default": "No match yet, try other notes or browse all coffee. | لا توجد نتيجة بعد، جرّب نكهات أخرى." },
-    { "type": "text", "id": "add_label", "label": "Add to cart button", "default": "Add to cart | أضف للسلة" },
-    { "type": "text", "id": "added_label", "label": "After adding", "default": "Added ✓ | تمت الإضافة" },
-    { "type": "text", "id": "view_label", "label": "Button for products with options", "default": "Choose options | اختر الخيارات" },
-    { "type": "text", "id": "soldout_label", "label": "Sold out button", "default": "Sold out | نفدت الكمية" },
+    { "type": "text", "id": "result_title", "label": "Title", "default": "Recommended for you" },
+    { "type": "text", "id": "empty_text", "label": "Text when nothing matches", "default": "No match yet, try other notes or browse all coffee." },
+    { "type": "text", "id": "add_label", "label": "Add to cart button", "default": "Add to cart" },
+    { "type": "text", "id": "added_label", "label": "After adding", "default": "Added ✓" },
+    { "type": "text", "id": "view_label", "label": "Button for products with options", "default": "Choose options" },
+    { "type": "text", "id": "soldout_label", "label": "Sold out button", "default": "Sold out" },
     { "type": "text", "id": "reset_label", "label": "Start over (accessibility label)", "default": "Start over" },
     { "type": "text", "id": "currency_label", "label": "Currency text", "default": "KD" },
     { "type": "range", "id": "max_results", "min": 4, "max": 16, "step": 1, "label": "Max products shown", "default": 10 },
@@ -279,8 +279,8 @@
     { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },
     { "type": "color", "id": "accent_color", "label": "Accent", "default": "#f97316" },
     { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#111111" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space above", "default": 28 },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space below", "default": 12 }
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space above", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space below", "default": 8 }
   ],
   "presets": [{ "name": "Coffee finder quiz" }]
 }

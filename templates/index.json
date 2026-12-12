@@ -100,6 +100,10 @@
         "accessibility_info": "Slideshow about Coffee Gears"
       }
     },
+    "cg_coffee_quiz": {
+      "type": "cg-coffee-quiz",
+      "settings": {}
+    },
     "category_grid_JMXEdj": {
       "type": "category-grid",
       "blocks": {
@@ -614,6 +618,7 @@
   "order": [
     "value_hero_pRJUFL",
     "slideshow_9KWh8y",
+    "cg_coffee_quiz",
     "category_grid_JMXEdj",
     "collection_list_PdBPE4",
     "featured_collection_TbWhk3",

@@ -1,0 +1,287 @@
+{%- liquid
+  assign s = section.settings
+-%}
+{%- style -%}
+  #cgq-{{ section.id }} { --cgq-accent: {{ s.accent_color }}; --cgq-accent-text: {{ s.accent_text_color }}; --cgq-bg: {{ s.bg_color }}; --cgq-text: {{ s.text_color }}; }
+  #cgq-{{ section.id }}-wrap { padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px; }
+  #cgq-{{ section.id }} { background: var(--cgq-bg); color: var(--cgq-text); border-radius: 14px; padding: 3.2rem 2rem; text-align: center; position: relative; }
+  #cgq-{{ section.id }} h2 { margin: 0; font-size: 2.6rem; line-height: 1.25; }
+  #cgq-{{ section.id }} .cgq__meta { margin: .6rem 0 0; opacity: .65; font-size: 1.4rem; }
+  #cgq-{{ section.id }} .cgq__q { margin: 2.4rem 0 1.6rem; font-size: 1.8rem; font-weight: 600; }
+  #cgq-{{ section.id }} .cgq__hint { margin: -1rem 0 1.6rem; opacity: .65; font-size: 1.3rem; }
+  #cgq-{{ section.id }} .cgq__choices { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; max-width: 90rem; margin: 0 auto; }
+  #cgq-{{ section.id }} .cgq__chip { flex: 1 1 18rem; max-width: 28rem; background: #fff; color: var(--cgq-text); border: 1.5px solid rgba(0,0,0,.14); border-radius: 12px; padding: 1.4rem 1.2rem; cursor: pointer; font: inherit; display: flex; flex-direction: column; gap: .4rem; align-items: center; justify-content: center; transition: border-color .15s, box-shadow .15s, background .15s; }
+  #cgq-{{ section.id }} .cgq__chip:hover { border-color: var(--cgq-accent); }
+  #cgq-{{ section.id }} .cgq__chip[aria-pressed="true"] { border-color: var(--cgq-accent); background: var(--cgq-accent); color: var(--cgq-accent-text); }
+  #cgq-{{ section.id }} .cgq__chip b { font-size: 1.6rem; }
+  #cgq-{{ section.id }} .cgq__chip span { font-size: 1.25rem; opacity: .7; }
+  #cgq-{{ section.id }} .cgq__next { margin-top: 2rem; width: 100%; max-width: 40rem; border: 0; border-radius: 10px; padding: 1.4rem; font-size: 1.6rem; font-weight: 700; cursor: pointer; background: var(--cgq-accent); color: var(--cgq-accent-text); }
+  #cgq-{{ section.id }} .cgq__next:disabled { background: #cfcfcf; color: #fff; cursor: not-allowed; }
+  #cgq-{{ section.id }} .cgq__reset { position: absolute; top: 1.2rem; right: 1.4rem; width: 4rem; height: 4rem; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); background: #fff; font-size: 2rem; cursor: pointer; }
+  #cgq-{{ section.id }} .cgq__results { display: flex; gap: 1.6rem; overflow-x: auto; padding: .4rem .4rem 1.2rem; scroll-snap-type: x mandatory; text-align: center; }
+  #cgq-{{ section.id }} .cgq__card { flex: 0 0 22rem; scroll-snap-align: start; background: #fff; border-radius: 12px; padding: 1rem 1rem 1.4rem; display: flex; flex-direction: column; gap: .8rem; }
+  #cgq-{{ section.id }} .cgq__card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; background: #eee; }
+  #cgq-{{ section.id }} .cgq__card a.t { color: inherit; text-decoration: none; font-size: 1.4rem; font-weight: 600; line-height: 1.35; }
+  #cgq-{{ section.id }} .cgq__card .p { font-size: 1.4rem; opacity: .8; margin-top: auto; }
+  #cgq-{{ section.id }} .cgq__card button, #cgq-{{ section.id }} .cgq__card .b { border: 0; border-radius: 8px; padding: 1.1rem; background: var(--cgq-text); color: #fff; font-weight: 700; font-size: 1.3rem; cursor: pointer; text-decoration: none; display: block; }
+  #cgq-{{ section.id }} .cgq__empty { font-size: 1.6rem; padding: 2rem 1rem; }
+  #cgq-{{ section.id }} [hidden] { display: none !important; }
+  @media screen and (max-width: 749px) {
+    #cgq-{{ section.id }} { padding: 2.6rem 1.4rem; }
+    #cgq-{{ section.id }} h2 { font-size: 2.1rem; }
+    #cgq-{{ section.id }} .cgq__chip { flex: 1 1 100%; max-width: none; }
+    #cgq-{{ section.id }} .cgq__card { flex-basis: 17rem; }
+  }
+{%- endstyle -%}
+
+<div id="cgq-{{ section.id }}-wrap" class="page-width">
+  <div id="cgq-{{ section.id }}" class="cgq" data-cgq>
+    <button type="button" class="cgq__reset" data-reset hidden aria-label="{{ s.reset_label | escape }}">&#8635;</button>
+
+    <div data-step="1">
+      <h2>{{ s.heading }}</h2>
+      {%- if s.subheading != blank -%}<p class="cgq__meta">{{ s.subheading }}</p>{%- endif -%}
+      <p class="cgq__q">{{ s.q1_text }}</p>
+      <div class="cgq__choices" data-choices1>
+        <button type="button" class="cgq__chip" data-brew="filter"><b>{{ s.q1_a_label }}</b><span>{{ s.q1_a_desc }}</span></button>
+        <button type="button" class="cgq__chip" data-brew="espresso"><b>{{ s.q1_b_label }}</b><span>{{ s.q1_b_desc }}</span></button>
+        <button type="button" class="cgq__chip" data-brew="any"><b>{{ s.q1_c_label }}</b></button>
+      </div>
+    </div>
+
+    <div data-step="2" hidden>
+      <h2>{{ s.q2_title }}</h2>
+      <p class="cgq__q">{{ s.q2_text }}</p>
+      <p class="cgq__hint">{{ s.q2_hint }}</p>
+      <div class="cgq__choices" data-choices2>
+        {%- for i in (1..6) -%}
+          {%- assign lk = 'q2_' | append: i | append: '_label' -%}
+          {%- assign dk = 'q2_' | append: i | append: '_desc' -%}
+          {%- assign kk = 'q2_' | append: i | append: '_keywords' -%}
+          {%- if s[lk] != blank -%}
+            <button type="button" class="cgq__chip" data-note="{{ i }}" data-kw="{{ s[kk] | escape }}"><b>{{ s[lk] }}</b>{%- if s[dk] != blank -%}<span>{{ s[dk] }}</span>{%- endif -%}</button>
+          {%- endif -%}
+        {%- endfor -%}
+        <button type="button" class="cgq__chip" data-note="any"><b>{{ s.q2_any_label }}</b></button>
+      </div>
+      <button type="button" class="cgq__next" data-next disabled>{{ s.next_label }}</button>
+    </div>
+
+    <div data-step="3" hidden>
+      <h2>{{ s.result_title }}</h2>
+      <div class="cgq__results" data-results style="margin-top:2rem"></div>
+      <p class="cgq__empty" data-empty hidden>{{ s.empty_text }}</p>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cgq-cfg-{{ section.id }}">
+  {
+    "ptype": {{ s.product_type | json }},
+    "currency": {{ s.currency_label | json }},
+    "filterKw": {{ s.filter_keywords | json }},
+    "espressoKw": {{ s.espresso_keywords | json }},
+    "add": {{ s.add_label | json }},
+    "view": {{ s.view_label | json }},
+    "added": {{ s.added_label | json }},
+    "soldout": {{ s.soldout_label | json }},
+    "max": {{ s.max_results | json }}
+  }
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('cgq-{{ section.id }}');
+  if (!root) return;
+  var cfg = JSON.parse(document.getElementById('cgq-cfg-{{ section.id }}').textContent);
+  var steps = root.querySelectorAll('[data-step]');
+  var reset = root.querySelector('[data-reset]');
+  var next = root.querySelector('[data-next]');
+  var resultsEl = root.querySelector('[data-results]');
+  var emptyEl = root.querySelector('[data-empty]');
+  var brew = null, picked = [], any = false, catalog = null, loading = null;
+
+  function kws(str) { return (str || '').toLowerCase().split(',').map(function (x) { return x.trim(); }).filter(Boolean); }
+  function hasAny(text, list) { for (var i = 0; i < list.length; i++) { if (text.indexOf(list[i]) !== -1) return true; } return false; }
+  function show(n) { steps.forEach(function (s) { s.hidden = s.getAttribute('data-step') !== String(n); }); reset.hidden = n === 1; }
+
+  function loadCatalog() {
+    if (loading) return loading;
+    var all = [];
+    function page(n) {
+      return fetch('/collections/all/products.json?limit=250&page=' + n).then(function (r) { return r.json(); }).then(function (d) {
+        var list = d.products || [];
+        all = all.concat(list);
+        if (list.length === 250 && n < 8) return page(n + 1);
+      });
+    }
+    loading = page(1).then(function () {
+      var t = (cfg.ptype || '').toLowerCase();
+      catalog = all.filter(function (p) { return !t || (p.product_type || '').toLowerCase() === t; }).map(function (p) {
+        var div = document.createElement('div'); div.innerHTML = p.body_html || '';
+        var text = (p.title + ' ' + div.textContent + ' ' + (p.tags || []).join(' ')).toLowerCase();
+        return { p: p, text: text };
+      });
+    }).catch(function () { catalog = []; });
+    return loading;
+  }
+
+  function fmt(v) { return Number(v).toFixed(3) + ' ' + cfg.currency; }
+
+  function render(items) {
+    resultsEl.innerHTML = '';
+    emptyEl.hidden = items.length > 0;
+    items.forEach(function (it) {
+      var p = it.p, v = p.variants[0];
+      var prices = p.variants.map(function (x) { return parseFloat(x.price); });
+      var min = Math.min.apply(null, prices);
+      var card = document.createElement('div'); card.className = 'cgq__card';
+      var url = '/products/' + p.handle;
+      var img = p.images && p.images[0] ? p.images[0].src + (p.images[0].src.indexOf('?') > -1 ? '&' : '?') + 'width=400' : '';
+      card.innerHTML = (img ? '<a href="' + url + '"><img loading="lazy" alt="" src="' + img + '"></a>' : '') +
+        '<a class="t" href="' + url + '"></a><div class="p">' + (p.variants.length > 1 ? '' : '') + fmt(min) + '</div>';
+      card.querySelector('a.t').textContent = p.title;
+      var anyAvail = p.variants.some(function (x) { return x.available; });
+      var btn;
+      if (p.variants.length === 1 && v.available) {
+        btn = document.createElement('button'); btn.type = 'button'; btn.textContent = cfg.add;
+        btn.addEventListener('click', function () { addToCart(v.id, btn); });
+      } else {
+        btn = document.createElement('a'); btn.className = 'b'; btn.href = url;
+        btn.textContent = anyAvail ? cfg.view : cfg.soldout;
+      }
+      card.appendChild(btn);
+      resultsEl.appendChild(card);
+    });
+  }
+
+  function addToCart(id, btn) {
+    var cart = document.querySelector('cart-drawer') || document.querySelector('cart-notification');
+    var body = { id: id, quantity: 1 };
+    if (cart && cart.getSectionsToRender) { body.sections = cart.getSectionsToRender().map(function (s) { return s.id; }); body.sections_url = window.location.pathname; }
+    btn.disabled = true;
+    fetch('/cart/add.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.status) { window.location = '/cart'; return; }
+        btn.textContent = cfg.added; btn.disabled = false;
+        if (cart && cart.renderContents) { try { cart.renderContents(d); } catch (e) { window.location = '/cart'; } }
+      })
+      .catch(function () { window.location = '/cart'; });
+  }
+
+  function compute() {
+    var fk = kws(cfg.filterKw), ek = kws(cfg.espressoKw);
+    var noteLists = picked.map(function (n) { return kws(n); });
+    var out = [];
+    catalog.forEach(function (c) {
+      var hasF = hasAny(c.text, fk), hasE = hasAny(c.text, ek);
+      var ok = brew === 'any' || (brew === 'filter' ? (hasF || !hasE) : (hasE || !hasF));
+      if (!ok) return;
+      var score = 0;
+      noteLists.forEach(function (l) { if (hasAny(c.text, l)) score++; });
+      if (!any && noteLists.length && score === 0) return;
+      var explicit = (brew === 'filter' && hasF) || (brew === 'espresso' && hasE) ? 1 : 0;
+      out.push({ p: c.p, score: score, explicit: explicit });
+    });
+    out.sort(function (a, b) { return (b.score - a.score) || (b.explicit - a.explicit); });
+    return out.slice(0, parseInt(cfg.max, 10) || 10);
+  }
+
+  root.querySelectorAll('[data-brew]').forEach(function (b) {
+    b.addEventListener('click', function () { brew = b.getAttribute('data-brew'); loadCatalog(); show(2); });
+    b.addEventListener('mouseenter', loadCatalog, { once: true });
+  });
+  root.querySelectorAll('[data-note]').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var isAny = b.getAttribute('data-note') === 'any';
+      if (isAny) {
+        root.querySelectorAll('[data-note]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+      } else {
+        root.querySelector('[data-note="any"]').setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      }
+      var sel = root.querySelectorAll('[data-note][aria-pressed="true"]');
+      next.disabled = sel.length === 0;
+    });
+  });
+  next.addEventListener('click', function () {
+    var sel = root.querySelectorAll('[data-note][aria-pressed="true"]');
+    any = false; picked = [];
+    sel.forEach(function (x) { if (x.getAttribute('data-note') === 'any') any = true; else picked.push(x.getAttribute('data-kw')); });
+    next.disabled = true;
+    loadCatalog().then(function () { render(compute()); show(3); next.disabled = false; });
+  });
+  reset.addEventListener('click', function () {
+    brew = null; picked = []; any = false; next.disabled = true;
+    root.querySelectorAll('[data-note]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    show(1);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Coffee finder quiz",
+  "settings": [
+    { "type": "header", "content": "Intro" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your new favorite coffee in 30 seconds | اعثر على قهوتك المفضلة في 30 ثانية" },
+    { "type": "text", "id": "subheading", "label": "Small line", "default": "2 quick questions | سؤالان سريعان" },
+    { "type": "header", "content": "Question 1 (brew method)" },
+    { "type": "text", "id": "q1_text", "label": "Question", "default": "What kind of coffee do you brew? | ما نوع القهوة التي تحضّرها؟" },
+    { "type": "text", "id": "q1_a_label", "label": "Option 1 title", "default": "Filter | فلتر" },
+    { "type": "text", "id": "q1_a_desc", "label": "Option 1 text", "default": "V60, Chemex, Kalita and more… | في60، كيميكس، كاليتا…" },
+    { "type": "text", "id": "q1_b_label", "label": "Option 2 title", "default": "Espresso | إسبريسو" },
+    { "type": "text", "id": "q1_b_desc", "label": "Option 2 text", "default": "Espresso, Americano, Latte… | إسبريسو، أمريكانو، لاتيه…" },
+    { "type": "text", "id": "q1_c_label", "label": "Option 3 title", "default": "I don't know | لا أعرف" },
+    { "type": "header", "content": "Question 2 (flavour notes)" },
+    { "type": "text", "id": "q2_title", "label": "Title", "default": "Almost there | اقتربنا" },
+    { "type": "text", "id": "q2_text", "label": "Question", "default": "What notes do you prefer? | ما النكهات التي تفضّلها؟" },
+    { "type": "text", "id": "q2_hint", "label": "Hint", "default": "Select all that apply | اختر ما يناسبك" },
+    { "type": "text", "id": "q2_any_label", "label": "'Don't know' button", "default": "I don't know | لا أعرف" },
+    { "type": "text", "id": "q2_1_label", "label": "Note 1 title", "default": "Nutty or Cocoa | مكسرات أو كاكاو" },
+    { "type": "text", "id": "q2_1_desc", "label": "Note 1 text", "default": "chocolate, nuts | شوكولاتة، مكسرات" },
+    { "type": "textarea", "id": "q2_1_keywords", "label": "Note 1 words to look for in product text", "info": "Separate with commas. Products whose title or description contain any word match.", "default": "nut, hazelnut, almond, peanut, chocolate, cocoa, cacao, مكسرات, شوكولاتة, كاكاو, لوز, بندق" },
+    { "type": "text", "id": "q2_2_label", "label": "Note 2 title", "default": "Sweet | حلو" },
+    { "type": "text", "id": "q2_2_desc", "label": "Note 2 text", "default": "vanilla, caramel, honey | فانيليا، كراميل، عسل" },
+    { "type": "textarea", "id": "q2_2_keywords", "label": "Note 2 words", "default": "vanilla, sugar, honey, caramel, toffee, syrup, marshmallow, molasses, فانيليا, سكر, عسل, كراميل" },
+    { "type": "text", "id": "q2_3_label", "label": "Note 3 title", "default": "Floral | زهري" },
+    { "type": "text", "id": "q2_3_desc", "label": "Note 3 text", "default": "roses, jasmine, black tea | ورد، ياسمين، شاي" },
+    { "type": "textarea", "id": "q2_3_keywords", "label": "Note 3 words", "default": "floral, flower, rose, jasmine, tea, bergamot, lavender, hibiscus, زهر, ورد, ياسمين, شاي, برغموت" },
+    { "type": "text", "id": "q2_4_label", "label": "Note 4 title", "default": "Fruity | فواكه" },
+    { "type": "text", "id": "q2_4_desc", "label": "Note 4 text", "default": "berries, citrus, stone fruit | توت، حمضيات، فاكهة" },
+    { "type": "textarea", "id": "q2_4_keywords", "label": "Note 4 words", "default": "berry, berries, fruit, citrus, peach, apricot, apple, orange, lemon, plum, cherry, grape, mango, papaya, pineapple, raspberry, strawberry, blueberry, توت, فاكهة, خوخ, برتقال, تفاح, مشمش, كرز, عنب, مانجو" },
+    { "type": "text", "id": "q2_5_label", "label": "Note 5 title", "default": "Sour or Fermented | حامض أو مخمّر" },
+    { "type": "text", "id": "q2_5_desc", "label": "Note 5 text", "default": "winey, tart, overripe | نبيذي، لاذع" },
+    { "type": "textarea", "id": "q2_5_keywords", "label": "Note 5 words", "default": "sour, ferment, overripe, winey, wine, funky, tart, حامض, مخمر" },
+    { "type": "text", "id": "q2_6_label", "label": "Note 6 title (leave empty to hide)" },
+    { "type": "text", "id": "q2_6_desc", "label": "Note 6 text" },
+    { "type": "textarea", "id": "q2_6_keywords", "label": "Note 6 words" },
+    { "type": "text", "id": "next_label", "label": "Next button", "default": "Next | التالي" },
+    { "type": "header", "content": "Results" },
+    { "type": "text", "id": "result_title", "label": "Title", "default": "Recommended for you | مختارة لك" },
+    { "type": "text", "id": "empty_text", "label": "Text when nothing matches", "default": "No match yet, try other notes or browse all coffee. | لا توجد نتيجة بعد، جرّب نكهات أخرى." },
+    { "type": "text", "id": "add_label", "label": "Add to cart button", "default": "Add to cart | أضف للسلة" },
+    { "type": "text", "id": "added_label", "label": "After adding", "default": "Added ✓ | تمت الإضافة" },
+    { "type": "text", "id": "view_label", "label": "Button for products with options", "default": "Choose options | اختر الخيارات" },
+    { "type": "text", "id": "soldout_label", "label": "Sold out button", "default": "Sold out | نفدت الكمية" },
+    { "type": "text", "id": "reset_label", "label": "Start over (accessibility label)", "default": "Start over" },
+    { "type": "text", "id": "currency_label", "label": "Currency text", "default": "KD" },
+    { "type": "range", "id": "max_results", "min": 4, "max": 16, "step": 1, "label": "Max products shown", "default": 10 },
+    { "type": "header", "content": "Which products" },
+    { "type": "text", "id": "product_type", "label": "Product type to use", "info": "Products of this type that are active are used. Empty = all products.", "default": "Coffee Beans" },
+    { "type": "textarea", "id": "filter_keywords", "label": "Words that mean 'filter'", "default": "filter, v60, pour over, pour-over, drip, chemex, kalita, فلتر, تقطير" },
+    { "type": "textarea", "id": "espresso_keywords", "label": "Words that mean 'espresso'", "info": "A coffee with neither set of words is shown for both.", "default": "espresso, إسبريسو, اسبريسو" },
+    { "type": "header", "content": "Look" },
+    { "type": "color", "id": "bg_color", "label": "Box background", "default": "#f4f4f4" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#f97316" },
+    { "type": "color", "id": "accent_text_color", "label": "Text on accent", "default": "#111111" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space above", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 80, "step": 4, "unit": "px", "label": "Space below", "default": 12 }
+  ],
+  "presets": [{ "name": "Coffee finder quiz" }]
+}
+{% endschema %}

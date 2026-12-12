@@ -120,7 +120,7 @@
       catalog = all.filter(function (p) { return !t || (p.product_type || '').toLowerCase() === t; }).map(function (p) {
         var div = document.createElement('div'); div.innerHTML = p.body_html || '';
         var text = (p.title + ' ' + div.textContent + ' ' + (p.tags || []).join(' ')).toLowerCase();
-        return { p: p, text: text };
+        return { p: p, text: text, title: p.title.toLowerCase() };
       });
     }).catch(function () { catalog = []; });
     return loading;
@@ -175,7 +175,7 @@
     var noteLists = picked.map(function (n) { return kws(n); });
     var out = [];
     catalog.forEach(function (c) {
-      var hasF = hasAny(c.text, fk), hasE = hasAny(c.text, ek);
+      var hasF = hasAny(c.title, fk), hasE = hasAny(c.title, ek);
       var ok = brew === 'any' || (brew === 'filter' ? (hasF || !hasE) : (hasE || !hasF));
       if (!ok) return;
       var score = 0;
@@ -272,8 +272,8 @@
     { "type": "range", "id": "max_results", "min": 4, "max": 16, "step": 1, "label": "Max products shown", "default": 10 },
     { "type": "header", "content": "Which products" },
     { "type": "text", "id": "product_type", "label": "Product type to use", "info": "Products of this type that are active are used. Empty = all products.", "default": "Coffee Beans" },
-    { "type": "textarea", "id": "filter_keywords", "label": "Words that mean 'filter'", "default": "filter, v60, pour over, pour-over, drip, chemex, kalita, فلتر, تقطير" },
-    { "type": "textarea", "id": "espresso_keywords", "label": "Words that mean 'espresso'", "info": "A coffee with neither set of words is shown for both.", "default": "espresso, إسبريسو, اسبريسو" },
+    { "type": "textarea", "id": "filter_keywords", "label": "Words in the product TITLE that mean 'filter only'", "default": "filter, فلتر" },
+    { "type": "textarea", "id": "espresso_keywords", "label": "Words in the product TITLE that mean 'espresso only'", "info": "Only the title is checked. A coffee with neither set of words in its title is shown for both Filter and Espresso.", "default": "espresso, إسبريسو, اسبريسو" },
     { "type": "header", "content": "Look" },
     { "type": "color", "id": "bg_color", "label": "Box background", "default": "#f4f4f4" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },

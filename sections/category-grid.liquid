@@ -1,83 +1,63 @@
-{{ 'section-category-grid.css' | asset_url | stylesheet_tag }}
-
+{%- liquid
+  assign shape = section.settings.tile_shape
+  if shape == 'circle'
+    assign radius = '50%'
+  elsif shape == 'square'
+    assign radius = '0'
+  else
+    assign radius = section.settings.tile_radius | append: 'px'
+  endif
+-%}
 {%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  #shopify-section-{{ section.id }} .cgc {
+    --cgc-tile: {{ section.settings.tile_background }};
+    --cgc-radius: {{ radius }};
+    --cgc-img: {{ section.settings.image_scale }}%;
+    --cgc-cols: {{ section.settings.columns_mobile }};
+    --cgc-gap: {{ section.settings.gap | times: 0.7 | round: 0 }}px;
+    --cgc-label-size: {{ section.settings.label_size_mobile }}px;
+    padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 0 {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-
+  #shopify-section-{{ section.id }} .cgc__title { text-align: {{ section.settings.heading_align }}; font-weight: 700; margin: 0 0 {{ section.settings.heading_gap }}px; color: {{ section.settings.heading_color }}; font-size: {{ section.settings.heading_size_px }}px; line-height: 1.2; }
+  #shopify-section-{{ section.id }} .cgc__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cgc-cols), minmax(0, 1fr)); gap: calc(var(--cgc-gap) * 1.4) var(--cgc-gap); justify-content: center; }
+  #shopify-section-{{ section.id }} .cgc__item { min-width: 0; }
+  #shopify-section-{{ section.id }} .cgc__link { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+  #shopify-section-{{ section.id }} .cgc__tile { width: 100%; max-width: {{ section.settings.tile_max_width }}px; aspect-ratio: 1 / 1; background: var(--cgc-tile); border-radius: var(--cgc-radius); {% if section.settings.border_width > 0 %}border: {{ section.settings.border_width }}px solid {{ section.settings.border_color }};{% endif %} display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+  #shopify-section-{{ section.id }} .cgc__tile img, #shopify-section-{{ section.id }} .cgc__tile svg { width: var(--cgc-img); height: var(--cgc-img); object-fit: contain; {% if section.settings.image_blend %}mix-blend-mode: multiply;{% endif %} }
+  #shopify-section-{{ section.id }} .cgc__label { margin: 8px 0 0; font-size: var(--cgc-label-size); line-height: 1.3; font-weight: {{ section.settings.label_weight }}; text-align: center; color: {{ section.settings.label_color }}; }
+  {% if section.settings.hover_lift %}#shopify-section-{{ section.id }} .cgc__link:hover .cgc__tile { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }{% endif %}
+  {% if section.settings.use_custom_fonts %}
+  #shopify-section-{{ section.id }} .cgc__title { font-family: {{ section.settings.heading_font.family }}, {{ section.settings.heading_font.fallback_families }}; font-style: {{ section.settings.heading_font.style }}; font-weight: {{ section.settings.heading_font.weight }}; }
+  #shopify-section-{{ section.id }} .cgc__label { font-family: {{ section.settings.label_font.family }}, {{ section.settings.label_font.fallback_families }}; font-style: {{ section.settings.label_font.style }}; font-weight: {{ section.settings.label_font.weight }}; }
+  {% endif %}
   @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
+    #shopify-section-{{ section.id }} .cgc { --cgc-cols: {{ section.settings.columns_desktop }}; --cgc-gap: {{ section.settings.gap }}px; --cgc-label-size: {{ section.settings.label_size }}px; }
   }
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+  <div class="page-width cgc">
     {%- unless section.settings.title == blank -%}
-      <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin">
-        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
-          {{ section.settings.title }}
-        </h2>
-      </div>
+      <h2 class="cgc__title">{{ section.settings.title }}</h2>
     {%- endunless -%}
-
-    <div class="category-grid">
-      <ul class="category-grid__list grid grid--2-col-tablet-down grid--4-col-desktop" role="list">
-        {%- for block in section.blocks -%}
-          <li
-            id="CategoryCard-{{ section.id }}-{{ forloop.index }}"
-            class="category-grid__item grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-            {{ block.shopify_attributes }}
-            {% if settings.animations_reveal_on_scroll %}
-              data-cascade
-              style="--animation-order: {{ forloop.index }};"
-            {% endif %}
-          >
-            <div class="category-card">
-              <div class="category-card__image-wrapper">
-                {%- if block.settings.image != blank -%}
-                  <div class="category-card__image">
-                    {{
-                      block.settings.image
-                      | image_url: width: 800
-                      | image_tag:
-                        loading: 'lazy',
-                        class: 'category-card__img',
-                        sizes: '(min-width: 990px) 25vw, 50vw',
-                        widths: '165, 360, 535, 750, 1070, 1500'
-                    }}
-                  </div>
-                {%- else -%}
-                  <div class="category-card__image category-card__image--placeholder">
-                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-                  </div>
-                {%- endif -%}
-                
-                <div class="category-card__overlay">
-                  <div class="category-card__content">
-                    {%- if block.settings.label != blank -%}
-                      <h3 class="category-card__label">{{ block.settings.label }}</h3>
-                    {%- endif -%}
-                    
-                    {%- if block.settings.link != blank -%}
-                      <a href="{{ block.settings.link }}" class="category-card__link">
-                        <span class="category-card__cta">تسوق</span>
-                        <span class="category-card__arrow">
-                          {{ 'icon-arrow.svg' | inline_asset_content }}
-                        </span>
-                      </a>
-                    {%- endif -%}
-                  </div>
-                </div>
-              </div>
+    <ul class="cgc__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="cgc__item" {{ block.shopify_attributes }}>
+          <a class="cgc__link"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% endif %}>
+            <div class="cgc__tile"{% if block.settings.tile_background != blank %} style="background: {{ block.settings.tile_background }}"{% endif %}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '120, 200, 300, 400', sizes: '(min-width: 750px) 12vw, 28vw', alt: block.settings.label }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
             </div>
-          </li>
-        {%- endfor -%}
-      </ul>
-    </div>
+            {%- if section.settings.show_labels and block.settings.label != blank -%}
+              <h3 class="cgc__label">{{ block.settings.label }}</h3>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
   </div>
 </div>
 
@@ -86,11 +66,45 @@
   "name": "Category Grid",
   "tag": "section",
   "class": "section section-category-grid",
-  "max_blocks": 8,
+  "max_blocks": 16,
   "disabled_on": {
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "color",
+      "id": "tile_background",
+      "label": "Tile colour",
+      "default": "#F4EFE8"
+    },
+    { "type": "header", "content": "Heading" },
+    { "type": "color", "id": "heading_color", "label": "Heading colour", "default": "#2B3150" },
+    { "type": "range", "id": "heading_size_px", "min": 16, "max": 56, "step": 1, "unit": "px", "label": "Heading size", "default": 26 },
+    { "type": "select", "id": "heading_align", "label": "Heading alignment", "options": [ { "value": "center", "label": "Center" }, { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "center" },
+    { "type": "range", "id": "heading_gap", "min": 0, "max": 60, "step": 2, "unit": "px", "label": "Space under heading", "default": 24 },
+    { "type": "header", "content": "Tiles" },
+    { "type": "select", "id": "tile_shape", "label": "Tile shape", "options": [ { "value": "rounded", "label": "Rounded square" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square corners" } ], "default": "rounded" },
+    { "type": "range", "id": "tile_radius", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Corner roundness (rounded square)", "default": 16 },
+    { "type": "range", "id": "tile_max_width", "min": 60, "max": 300, "step": 10, "unit": "px", "label": "Maximum tile size", "default": 300 },
+    { "type": "range", "id": "image_scale", "min": 40, "max": 100, "step": 2, "unit": "%", "label": "Picture size inside tile", "default": 78 },
+    { "type": "checkbox", "id": "image_blend", "label": "Blend picture with tile colour", "default": true },
+    { "type": "range", "id": "border_width", "min": 0, "max": 6, "step": 1, "unit": "px", "label": "Border thickness", "default": 0 },
+    { "type": "color", "id": "border_color", "label": "Border colour", "default": "#E3DACD" },
+    { "type": "checkbox", "id": "hover_lift", "label": "Lift tile on hover", "default": true },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns_desktop", "min": 2, "max": 10, "step": 1, "label": "Tiles per row (computer)", "default": 8 },
+    { "type": "range", "id": "columns_mobile", "min": 2, "max": 5, "step": 1, "label": "Tiles per row (mobile)", "default": 4 },
+    { "type": "range", "id": "gap", "min": 4, "max": 40, "step": 2, "unit": "px", "label": "Space between tiles", "default": 16 },
+    { "type": "header", "content": "Labels" },
+    { "type": "checkbox", "id": "show_labels", "label": "Show labels", "default": true },
+    { "type": "color", "id": "label_color", "label": "Label colour", "default": "#1F2433" },
+    { "type": "range", "id": "label_size", "min": 9, "max": 24, "step": 1, "unit": "px", "label": "Label size (computer)", "default": 14 },
+    { "type": "range", "id": "label_size_mobile", "min": 8, "max": 20, "step": 1, "unit": "px", "label": "Label size (mobile)", "default": 11 },
+    { "type": "select", "id": "label_weight", "label": "Label boldness", "options": [ { "value": "400", "label": "Regular" }, { "value": "600", "label": "Semi-bold" }, { "value": "700", "label": "Bold" } ], "default": "600" },
+    { "type": "header", "content": "Fonts" },
+    { "type": "checkbox", "id": "use_custom_fonts", "label": "Use the fonts below instead of the theme font", "default": false },
+    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "assistant_n7" },
+    { "type": "font_picker", "id": "label_font", "label": "Label font", "default": "assistant_n6" },
     {
       "type": "inline_richtext",
       "id": "title",
@@ -177,6 +191,8 @@
           "id": "link",
           "label": "Category Link"
         }
+        ,
+        { "type": "color", "id": "tile_background", "label": "Tile colour (optional, overrides section colour)" }
       ]
     }
   ],

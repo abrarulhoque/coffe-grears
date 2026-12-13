@@ -161,64 +161,64 @@
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Espresso_machine.webp",
-            "label": "Coffee Machine",
-            "link": "shopify://collections/coffee-machine"
+            "label": "Machine",
+            "link": "shopify://collections/espresso-machine"
           }
         },
         "category_JJmCBp": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/c_6.png",
-            "label": "All Grinders",
-            "link": "shopify://collections/all-grinders"
+            "label": "Grinder",
+            "link": "shopify://collections"
           }
         },
         "category_jQ9KGt": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Espresso_Tools_Collection_Image.webp",
-            "label": "Barista Tools",
-            "link": "shopify://collections/barista-tools"
+            "label": "Espresso Tools",
+            "link": ""
           }
         },
         "category_bpxVpd": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Brewing_Tools_image.webp",
-            "label": "Brewing Gears",
-            "link": "shopify://collections/brewing-gears"
+            "label": "Brewing Tools",
+            "link": ""
           }
         },
         "category_zDUKkG": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/c_1.png",
-            "label": "Coffee Beans | Coffee Gears",
-            "link": "shopify://collections/coffee-beans-coffee-gears"
+            "label": "Accessories",
+            "link": ""
           }
         },
         "category_iQBdHG": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/VCF_image_1.jpg",
-            "label": "TimeMore",
-            "link": "shopify://collections/timemore"
+            "label": "Scale",
+            "link": ""
           }
         },
         "category_xcNaPz": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Cups_and_mug_photo.png",
-            "label": "Hario",
-            "link": "shopify://collections/hario"
+            "label": "Cups & Mug",
+            "link": ""
           }
         },
         "category_RQ8ewk": {
           "type": "category",
           "settings": {
             "image": "shopify://shop_images/Cleaning_Tools_Image.webp",
-            "label": "Urnex",
-            "link": "shopify://collections/urnex"
+            "label": "Cleaning Tools",
+            "link": ""
           }
         }
       },
@@ -235,7 +235,6 @@
       "name": "Category Grid",
       "settings": {
         "title": "Shop by Category",
-        "tile_background": "#F4EFE8",
         "heading_size": "h1",
         "color_scheme": "",
         "padding_top": 36,

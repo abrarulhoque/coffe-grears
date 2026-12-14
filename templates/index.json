@@ -237,7 +237,7 @@
         "text_color": "#111111",
         "accent_color": "#f97316",
         "accent_text_color": "#111111",
-        "padding_top": 16,
+        "padding_top": 8,
         "padding_bottom": 8
       }
     },

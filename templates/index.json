@@ -663,6 +663,8 @@
         "show_view_all": true,
         "columns_mobile": "4",
         "card_shape": "circle",
+        "tile_border": 2,
+        "tile_border_color": "#000000",
         "picture_fit": "cover",
         "swipe_on_mobile": true,
         "padding_top": 36,

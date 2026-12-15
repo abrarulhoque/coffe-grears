@@ -593,3 +593,8 @@
     clip-path: polygon(var(--shape--blob-5));
   }
 }
+
+/* Coffee Gears: no arrow after collection names */
+.collection-card-wrapper .card__heading .icon-wrap,
+.collection-card-wrapper .card__heading svg,
+.collection-card-wrapper .card__information .icon-wrap { display: none !important; }

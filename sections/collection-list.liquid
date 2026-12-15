@@ -76,6 +76,7 @@
     #Slider-{{ section.id }} .card__media .media img { object-fit: {{ section.settings.picture_fit }}; {% if section.settings.picture_fit == 'contain' %}padding: {{ section.settings.picture_padding }}%;{% endif %} }
     #Slider-{{ section.id }} .card__content, #Slider-{{ section.id }} .card__information { text-align: center; padding-left: 0; padding-right: 0; }
     #Slider-{{ section.id }} .card__heading, #Slider-{{ section.id }} .card__heading a { text-align: center; }
+    #Slider-{{ section.id }} .card__heading .icon-wrap, #Slider-{{ section.id }} .card__heading svg { display: none; }
   {%- endstyle -%}
 {%- endif -%}
 

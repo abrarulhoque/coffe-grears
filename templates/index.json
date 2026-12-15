@@ -162,7 +162,8 @@
           "settings": {
             "image": "shopify://shop_images/Espresso_machine.webp",
             "label": "Coffee Machine",
-            "link": "shopify://collections/coffee-machine"
+            "link": "shopify://collections/coffee-machine",
+            "tile_background": ""
           }
         },
         "category_JJmCBp": {
@@ -170,7 +171,8 @@
           "settings": {
             "image": "shopify://shop_images/c_6.png",
             "label": "All Grinders",
-            "link": "shopify://collections/all-grinders"
+            "link": "shopify://collections/all-grinders",
+            "tile_background": ""
           }
         },
         "category_jQ9KGt": {
@@ -178,7 +180,8 @@
           "settings": {
             "image": "shopify://shop_images/Espresso_Tools_Collection_Image.webp",
             "label": "Barista Tools",
-            "link": "shopify://collections/barista-tools"
+            "link": "shopify://collections/barista-tools",
+            "tile_background": ""
           }
         },
         "category_bpxVpd": {
@@ -186,7 +189,8 @@
           "settings": {
             "image": "shopify://shop_images/Brewing_Tools_image.webp",
             "label": "Brewing Gears",
-            "link": "shopify://collections/brewing-gears"
+            "link": "shopify://collections/brewing-gears",
+            "tile_background": ""
           }
         },
         "category_zDUKkG": {
@@ -194,7 +198,8 @@
           "settings": {
             "image": "shopify://shop_images/c_1.png",
             "label": "Coffee Beans | Coffee Gears",
-            "link": "shopify://collections/coffee-beans-coffee-gears"
+            "link": "shopify://collections/coffee-beans-coffee-gears",
+            "tile_background": ""
           }
         },
         "category_iQBdHG": {
@@ -202,7 +207,8 @@
           "settings": {
             "image": "shopify://shop_images/VCF_image_1.jpg",
             "label": "TimeMore",
-            "link": "shopify://collections/timemore"
+            "link": "shopify://collections/timemore",
+            "tile_background": ""
           }
         },
         "category_xcNaPz": {
@@ -210,7 +216,8 @@
           "settings": {
             "image": "shopify://shop_images/Cups_and_mug_photo.png",
             "label": "Hario",
-            "link": "shopify://collections/hario"
+            "link": "shopify://collections/hario",
+            "tile_background": ""
           }
         },
         "category_RQ8ewk": {
@@ -218,7 +225,8 @@
           "settings": {
             "image": "shopify://shop_images/Cleaning_Tools_Image.webp",
             "label": "Urnex",
-            "link": "shopify://collections/urnex"
+            "link": "shopify://collections/urnex",
+            "tile_background": ""
           }
         }
       },
@@ -234,8 +242,31 @@
       ],
       "name": "Category Grid",
       "settings": {
+        "tile_background": "#f4efe8",
+        "heading_color": "#2b3150",
+        "heading_size_px": 26,
+        "heading_align": "center",
+        "heading_gap": 24,
+        "tile_shape": "rounded",
+        "tile_radius": 16,
+        "tile_max_width": 300,
+        "image_scale": 100,
+        "image_blend": false,
+        "border_width": 0,
+        "border_color": "#e3dacd",
+        "hover_lift": true,
+        "columns_desktop": 8,
+        "columns_mobile": 4,
+        "gap": 16,
+        "show_labels": true,
+        "label_color": "#1f2433",
+        "label_size": 14,
+        "label_size_mobile": 11,
+        "label_weight": "600",
+        "use_custom_fonts": false,
+        "heading_font": "assistant_n7",
+        "label_font": "assistant_n6",
         "title": "Shop by Category",
-        "tile_background": "#F4EFE8",
         "heading_size": "h1",
         "color_scheme": "",
         "padding_top": 36,
@@ -354,7 +385,7 @@
         "columns_desktop": 6,
         "color_scheme": "scheme-1",
         "show_view_all": true,
-        "columns_mobile": "3",
+        "columns_mobile": "4",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36

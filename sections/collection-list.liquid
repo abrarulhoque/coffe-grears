@@ -197,11 +197,10 @@
 
     {%- if marquee -%}
       {%- style -%}
-        #shopify-section-{{ section.id }} .cgm { container-type: inline-size; overflow: hidden; --cols-m: {{ columns_mobile_int }}; --cols-d: {{ section.settings.columns_desktop }}; --dur: {{ section.settings.scroll_speed }}s; }
-        #shopify-section-{{ section.id }} .cgm__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: cgm-{{ section.id }} var(--dur) linear infinite; }
+        #shopify-section-{{ section.id }} .cgm { container-type: inline-size; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; --cols-m: {{ columns_mobile_int }}; --cols-d: {{ section.settings.columns_desktop }}; --dur: {{ section.settings.scroll_speed }}s; }
+        #shopify-section-{{ section.id }} .cgm__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
+        #shopify-section-{{ section.id }} .cgm::-webkit-scrollbar { display: none; }
         #shopify-section-{{ section.id }} .cgm__item { flex: 0 0 calc(100cqw / var(--cols-m)); box-sizing: border-box; padding: 0 5px; min-width: 0; }
-        #shopify-section-{{ section.id }} .cgm:hover .cgm__track, #shopify-section-{{ section.id }} .cgm:active .cgm__track { animation-play-state: paused; }
-        @keyframes cgm-{{ section.id }} { to { transform: translateX(-50%); } }
         @media screen and (min-width: 750px) {
           #shopify-section-{{ section.id }} .cgm__item { flex-basis: calc(100cqw / var(--cols-d)); padding: 0 8px; }
           {% if desktop_static %}
@@ -227,6 +226,46 @@
           {%- endfor -%}
         </ul>
       </div>
+      <script>
+        (function () {
+          var root = document.querySelector('#shopify-section-{{ section.id }} .cgm');
+          if (!root) return;
+          var dur = {{ section.settings.scroll_speed }};
+          var isStatic = {{ desktop_static }};
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var pos = 0, last = null, paused = false, timer = null;
+          function half() { return root.scrollWidth / 2; }
+          function desktopStatic() { return isStatic && window.innerWidth >= 750; }
+          function pause(ms) { paused = true; clearTimeout(timer); if (ms) timer = setTimeout(function () { pos = root.scrollLeft; paused = false; }, ms); }
+          root.addEventListener('scroll', function () {
+            var h = half();
+            if (Math.abs(root.scrollLeft - pos) > 1.5) {
+              /* the visitor is scrolling */
+              if (root.scrollLeft >= h) root.scrollLeft -= h;
+              else if (root.scrollLeft < 1) root.scrollLeft += h;
+              pos = root.scrollLeft;
+              pause(2500);
+            }
+          }, { passive: true });
+          root.addEventListener('touchstart', function () { pause(0); }, { passive: true });
+          root.addEventListener('touchend', function () { pause(2500); }, { passive: true });
+          root.addEventListener('mouseenter', function () { pause(0); });
+          root.addEventListener('mouseleave', function () { pause(800); });
+          root.addEventListener('wheel', function () { pause(2500); }, { passive: true });
+          function tick(t) {
+            if (last === null) last = t;
+            var dt = (t - last) / 1000; last = t;
+            if (!paused && !reduce && !desktopStatic() && document.visibilityState === 'visible') {
+              var h = half();
+              pos += (h / dur) * dt;
+              if (pos >= h) pos -= h;
+              root.scrollLeft = pos;
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        })();
+      </script>
     {%- endif -%}
 
     {%- if section.settings.show_view_all and section.blocks.size < collections.size -%}

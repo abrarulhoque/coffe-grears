@@ -19,6 +19,19 @@
 {%- liquid
   assign columns_mobile_int = section.settings.columns_mobile | plus: 0
   assign show_mobile_slider = false
+  assign effective_ratio = section.settings.image_ratio
+  case section.settings.card_shape
+    when "portrait"
+      assign effective_ratio = "portrait"
+    when "adapt"
+      assign effective_ratio = "adapt"
+    when "rounded"
+      assign effective_ratio = "square"
+    when "circle"
+      assign effective_ratio = "square"
+    when "square"
+      assign effective_ratio = "square"
+  endcase
   assign compact_mobile = false
   if columns_mobile_int > 2
     assign compact_mobile = true
@@ -63,6 +76,16 @@
     #Slider-{{ section.id }} .card__media .media img { object-fit: {{ section.settings.picture_fit }}; {% if section.settings.picture_fit == 'contain' %}padding: {{ section.settings.picture_padding }}%;{% endif %} }
     #Slider-{{ section.id }} .card__content, #Slider-{{ section.id }} .card__information { text-align: center; padding-left: 0; padding-right: 0; }
     #Slider-{{ section.id }} .card__heading, #Slider-{{ section.id }} .card__heading a { text-align: center; }
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- if section.settings.columns_desktop > 6 -%}
+  {%- style -%}
+    @media screen and (min-width: 750px) {
+      #Slider-{{ section.id }}.collection-list { display: grid; grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr)); gap: 24px 16px; margin: 0; padding: 0; }
+      #Slider-{{ section.id }} .grid__item { width: auto; max-width: none; min-width: 0; padding: 0; margin: 0; }
+      #Slider-{{ section.id }} .card__heading, #Slider-{{ section.id }} .card__heading a { font-size: 13px; }
+    }
   {%- endstyle -%}
 {%- endif -%}
 
@@ -116,7 +139,7 @@
             {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}
             {% render 'card-collection',
               card_collection: block.settings.collection,
-              media_aspect_ratio: section.settings.image_ratio,
+              media_aspect_ratio: effective_ratio,
               columns: columns,
               placeholder_image: placeholder_image
             %}
@@ -247,7 +270,7 @@
       "type": "range",
       "id": "columns_desktop",
       "min": 1,
-      "max": 6,
+      "max": 10,
       "step": 1,
       "default": 3,
       "label": "t:sections.collection-list.settings.columns_desktop.label"
@@ -295,7 +318,7 @@
       "label": "t:sections.collection-list.settings.swipe_on_mobile.label"
     },
     { "type": "header", "content": "Tile style" },
-    { "type": "select", "id": "card_shape", "label": "Tile shape", "options": [ { "value": "default", "label": "Theme default" }, { "value": "rounded", "label": "Rounded square" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square corners" } ], "default": "default" },
+    { "type": "select", "id": "card_shape", "label": "Tile shape", "options": [ { "value": "default", "label": "Theme default" }, { "value": "rounded", "label": "Rounded square" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square corners" }, { "value": "adapt", "label": "Adapt to image" }, { "value": "portrait", "label": "Portrait" } ], "default": "default" },
     { "type": "range", "id": "tile_radius", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Corner roundness (rounded square)", "default": 16 },
     { "type": "color", "id": "tile_background", "label": "Tile colour", "default": "#F4EFE8" },
     { "type": "select", "id": "picture_fit", "label": "Picture fit", "options": [ { "value": "contain", "label": "Show whole picture" }, { "value": "cover", "label": "Fill the frame" } ], "default": "contain" },

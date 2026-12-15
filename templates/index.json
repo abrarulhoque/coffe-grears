@@ -356,6 +356,7 @@
         "show_view_all": true,
         "columns_mobile": "3",
         "card_shape": "rounded",
+        "picture_fit": "cover",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36
@@ -657,10 +658,12 @@
         "title": "Our Brands",
         "heading_size": "h1",
         "image_ratio": "square",
-        "columns_desktop": 6,
+        "columns_desktop": 8,
         "color_scheme": "",
         "show_view_all": true,
-        "columns_mobile": "1",
+        "columns_mobile": "4",
+        "card_shape": "circle",
+        "picture_fit": "cover",
         "swipe_on_mobile": true,
         "padding_top": 36,
         "padding_bottom": 36

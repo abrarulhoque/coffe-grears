@@ -41,6 +41,19 @@
   endif
 -%}
 
+{%- liquid
+  assign marquee = false
+  assign desktop_static = false
+  if section.settings.auto_scroll
+    if section.blocks.size > columns_mobile_int or section.blocks.size > section.settings.columns_desktop
+      assign marquee = true
+    endif
+    if section.blocks.size <= section.settings.columns_desktop
+      assign desktop_static = true
+    endif
+  endif
+-%}
+
 {%- if compact_mobile -%}
   {%- style -%}
     @media screen and (max-width: 749px) {
@@ -115,6 +128,7 @@
       </div>
     {%- endunless -%}
 
+    {%- unless marquee -%}
     <slider-component class="slider-mobile-gutter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <ul
         class="collection-list contains-card contains-card--collection{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down{% if section.settings.swipe_on_mobile and compact_mobile == false %} slider slider--tablet grid--peek{% endif %} collection-list--{{ section.blocks.size }}-items"
@@ -179,6 +193,41 @@
         </div>
       {%- endif -%}
     </slider-component>
+    {%- endunless -%}
+
+    {%- if marquee -%}
+      {%- style -%}
+        #shopify-section-{{ section.id }} .cgm { container-type: inline-size; overflow: hidden; --cols-m: {{ columns_mobile_int }}; --cols-d: {{ section.settings.columns_desktop }}; --dur: {{ section.settings.scroll_speed }}s; }
+        #shopify-section-{{ section.id }} .cgm__track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: cgm-{{ section.id }} var(--dur) linear infinite; }
+        #shopify-section-{{ section.id }} .cgm__item { flex: 0 0 calc(100cqw / var(--cols-m)); box-sizing: border-box; padding: 0 5px; min-width: 0; }
+        #shopify-section-{{ section.id }} .cgm:hover .cgm__track, #shopify-section-{{ section.id }} .cgm:active .cgm__track { animation-play-state: paused; }
+        @keyframes cgm-{{ section.id }} { to { transform: translateX(-50%); } }
+        @media screen and (min-width: 750px) {
+          #shopify-section-{{ section.id }} .cgm__item { flex-basis: calc(100cqw / var(--cols-d)); padding: 0 8px; }
+          {% if desktop_static %}
+          #shopify-section-{{ section.id }} .cgm__track { animation: none; }
+          #shopify-section-{{ section.id }} .cgm__item--dup { display: none; }
+          {% endif %}
+        }
+        @media (prefers-reduced-motion: reduce) { #shopify-section-{{ section.id }} .cgm__track { animation: none; } }
+      {%- endstyle -%}
+      <div class="cgm">
+        <ul class="cgm__track" id="Slider-{{ section.id }}" role="list">
+          {%- for pass in (1..2) -%}
+            {%- for block in section.blocks -%}
+              <li class="cgm__item{% if pass == 2 %} cgm__item--dup{% endif %}"{% if pass == 2 %} aria-hidden="true" inert{% else %} {{ block.shopify_attributes }}{% endif %}>
+                {% render 'card-collection',
+                  card_collection: block.settings.collection,
+                  media_aspect_ratio: effective_ratio,
+                  columns: section.settings.columns_desktop,
+                  placeholder_image: 'collection-apparel-1'
+                %}
+              </li>
+            {%- endfor -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
 
     {%- if section.settings.show_view_all and section.blocks.size < collections.size -%}
       <div
@@ -323,6 +372,9 @@
       "default": false,
       "label": "t:sections.collection-list.settings.swipe_on_mobile.label"
     },
+    { "type": "header", "content": "Auto-moving row" },
+    { "type": "checkbox", "id": "auto_scroll", "label": "Keep one line and move the rest automatically", "default": false, "info": "Shows the number of tiles chosen above, and the others slide in by themselves. Pauses when touched or hovered." },
+    { "type": "range", "id": "scroll_speed", "min": 10, "max": 120, "step": 5, "unit": "s", "label": "Time for one full loop (higher = slower)", "default": 30 },
     { "type": "header", "content": "Tile style" },
     { "type": "select", "id": "card_shape", "label": "Tile shape", "options": [ { "value": "default", "label": "Theme default" }, { "value": "rounded", "label": "Rounded square" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square corners" }, { "value": "adapt", "label": "Adapt to image" }, { "value": "portrait", "label": "Portrait" } ], "default": "default" },
     { "type": "range", "id": "tile_radius", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Corner roundness (rounded square)", "default": 16 },

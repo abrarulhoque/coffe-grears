@@ -50,6 +50,7 @@
       #Slider-{{ section.id }}.collection-list { display: grid; grid-template-columns: repeat({{ columns_mobile_int }}, minmax(0, 1fr)); gap: 16px 10px; margin: 0; padding: 0; overflow: visible; }
       #Slider-{{ section.id }} .grid__item { width: auto; max-width: none; min-width: 0; padding: 0; margin: 0; }
       #Slider-{{ section.id }} .card__information { padding: 8px 0 0; }
+      {% if columns_mobile_int > 5 %}#Slider-{{ section.id }}.collection-list { gap: 10px 6px; } #Slider-{{ section.id }} .card__information, #Slider-{{ section.id }} .card__content { display: none; }{% endif %}
       #Slider-{{ section.id }} .card__heading, #Slider-{{ section.id }} .card__heading a { font-size: 11px; line-height: 1.3; text-align: center; word-break: break-word; }
       #Slider-{{ section.id }} .card__content, #Slider-{{ section.id }} .card__information { text-align: center; }
     }
@@ -307,7 +308,11 @@
           "label": "t:sections.collection-list.settings.columns_mobile.options__2.label"
         },
         { "value": "3", "label": "3" },
-        { "value": "4", "label": "4" }
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" },
+        { "value": "7", "label": "7" },
+        { "value": "8", "label": "8" }
       ],
       "default": "1",
       "label": "t:sections.collection-list.settings.columns_mobile.label"

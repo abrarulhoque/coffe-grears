@@ -43,6 +43,29 @@
   {%- endstyle -%}
 {%- endif -%}
 
+{%- if section.settings.card_shape != 'default' -%}
+  {%- liquid
+    case section.settings.card_shape
+      when 'circle'
+        assign tile_radius = '50%'
+      when 'square'
+        assign tile_radius = '0'
+      else
+        assign tile_radius = section.settings.tile_radius | append: 'px'
+    endcase
+  -%}
+  {%- style -%}
+    #Slider-{{ section.id }} .card__inner,
+    #Slider-{{ section.id }} .card__media,
+    #Slider-{{ section.id }} .card__media .media { border-radius: {{ tile_radius }}; overflow: hidden; }
+    #Slider-{{ section.id }} .card__inner { background: {{ section.settings.tile_background }} !important; {% if section.settings.tile_border > 0 %}border: {{ section.settings.tile_border }}px solid {{ section.settings.tile_border_color }};{% endif %} box-shadow: none; }
+    #Slider-{{ section.id }} .card--standard .card__inner::after, #Slider-{{ section.id }} .card--card .card__inner::after { display: none; }
+    #Slider-{{ section.id }} .card__media .media img { object-fit: {{ section.settings.picture_fit }}; {% if section.settings.picture_fit == 'contain' %}padding: {{ section.settings.picture_padding }}%;{% endif %} }
+    #Slider-{{ section.id }} .card__content, #Slider-{{ section.id }} .card__information { text-align: center; padding-left: 0; padding-right: 0; }
+    #Slider-{{ section.id }} .card__heading, #Slider-{{ section.id }} .card__heading a { text-align: center; }
+  {%- endstyle -%}
+{%- endif -%}
+
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-list-wrapper page-width isolate{% if show_mobile_slider %} page-width-desktop{% endif %}{% if section.settings.title == blank %} no-heading{% endif %}{% if section.settings.show_view_all == false or section.blocks.size > collections.size %} no-mobile-link{% endif %} section-{{ section.id }}-padding">
     {%- unless section.settings.title == blank -%}
@@ -271,6 +294,14 @@
       "default": false,
       "label": "t:sections.collection-list.settings.swipe_on_mobile.label"
     },
+    { "type": "header", "content": "Tile style" },
+    { "type": "select", "id": "card_shape", "label": "Tile shape", "options": [ { "value": "default", "label": "Theme default" }, { "value": "rounded", "label": "Rounded square" }, { "value": "circle", "label": "Circle" }, { "value": "square", "label": "Square corners" } ], "default": "default" },
+    { "type": "range", "id": "tile_radius", "min": 0, "max": 50, "step": 2, "unit": "px", "label": "Corner roundness (rounded square)", "default": 16 },
+    { "type": "color", "id": "tile_background", "label": "Tile colour", "default": "#F4EFE8" },
+    { "type": "select", "id": "picture_fit", "label": "Picture fit", "options": [ { "value": "contain", "label": "Show whole picture" }, { "value": "cover", "label": "Fill the frame" } ], "default": "contain" },
+    { "type": "range", "id": "picture_padding", "min": 0, "max": 30, "step": 1, "unit": "%", "label": "Space around picture (whole picture only)", "default": 10 },
+    { "type": "range", "id": "tile_border", "min": 0, "max": 6, "step": 1, "unit": "px", "label": "Border thickness", "default": 0 },
+    { "type": "color", "id": "tile_border_color", "label": "Border colour", "default": "#E3DACD" },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"

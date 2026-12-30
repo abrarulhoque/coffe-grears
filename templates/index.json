@@ -46,6 +46,24 @@
             "color_scheme": "scheme-1"
           }
         },
+        "slide_cg_xbloom": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Slide_5_xBloom_1x_d095499c-1a23-4a03-9541-0a0934519268.png",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/xbloom-xpod",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
         "slide_cg_grinders": {
           "type": "slide",
           "settings": {
@@ -99,32 +117,14 @@
             "text_alignment_mobile": "center",
             "color_scheme": "scheme-1"
           }
-        },
-        "slide_cg_xbloom": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Slide_5_xBloom_1x_d095499c-1a23-4a03-9541-0a0934519268.png",
-            "image_overlay_opacity": 0,
-            "heading": "",
-            "heading_size": "h1",
-            "subheading": "",
-            "button_label": "",
-            "link": "shopify://collections/xbloom-xpod",
-            "button_style_secondary": false,
-            "show_text_box": false,
-            "box_align": "middle-center",
-            "text_alignment": "center",
-            "text_alignment_mobile": "center",
-            "color_scheme": "scheme-1"
-          }
         }
       },
       "block_order": [
         "slide_cg_main",
+        "slide_cg_xbloom",
         "slide_cg_grinders",
         "slide_cg_beans",
-        "slide_cg_barista",
-        "slide_cg_xbloom"
+        "slide_cg_barista"
       ],
       "name": "t:sections.slideshow.presets.name",
       "settings": {
@@ -135,7 +135,126 @@
         "change_slides_speed": 5,
         "image_behavior": "none",
         "show_text_below": false,
-        "accessibility_info": "Coffee Gears offers"
+        "accessibility_info": "Coffee Gears"
+      }
+    },
+    "category_grid_JMXEdj": {
+      "type": "category-grid",
+      "blocks": {
+        "category_HkcCGQ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Espresso_machine.webp",
+            "label": "Coffee Machine",
+            "link": "shopify://collections/coffee-machine",
+            "tile_background": ""
+          }
+        },
+        "category_JJmCBp": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/c_6.png",
+            "label": "All Grinders",
+            "link": "shopify://collections/all-grinders",
+            "tile_background": ""
+          }
+        },
+        "category_jQ9KGt": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Espresso_Tools_Collection_Image.webp",
+            "label": "Barista Tools",
+            "link": "shopify://collections/barista-tools",
+            "tile_background": ""
+          }
+        },
+        "category_bpxVpd": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Brewing_Tools_image.webp",
+            "label": "Brewing Gears",
+            "link": "shopify://collections/brewing-gears",
+            "tile_background": ""
+          }
+        },
+        "category_zDUKkG": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/c_1.png",
+            "label": "Coffee Beans | Coffee Gears",
+            "link": "shopify://collections/coffee-beans-coffee-gears",
+            "tile_background": ""
+          }
+        },
+        "category_iQBdHG": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/VCF_image_1.jpg",
+            "label": "TimeMore",
+            "link": "shopify://collections/timemore",
+            "tile_background": ""
+          }
+        },
+        "category_xcNaPz": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Cups_and_mug_photo.png",
+            "label": "Hario",
+            "link": "shopify://collections/hario",
+            "tile_background": ""
+          }
+        },
+        "category_RQ8ewk": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Cleaning_Tools_Image.webp",
+            "label": "Urnex",
+            "link": "shopify://collections/urnex",
+            "tile_background": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_HkcCGQ",
+        "category_JJmCBp",
+        "category_jQ9KGt",
+        "category_bpxVpd",
+        "category_zDUKkG",
+        "category_iQBdHG",
+        "category_xcNaPz",
+        "category_RQ8ewk"
+      ],
+      "name": "Category Grid",
+      "settings": {
+        "tile_background": "#eef1f3",
+        "heading_color": "#2b3150",
+        "heading_size_px": 26,
+        "heading_align": "center",
+        "heading_gap": 24,
+        "tile_shape": "rounded",
+        "tile_radius": 16,
+        "tile_max_width": 300,
+        "image_scale": 100,
+        "image_blend": false,
+        "border_width": 0,
+        "border_color": "#e3dacd",
+        "hover_lift": true,
+        "columns_desktop": 8,
+        "columns_mobile": 4,
+        "gap": 16,
+        "show_labels": true,
+        "label_color": "#1f2433",
+        "label_size": 14,
+        "label_size_mobile": 11,
+        "label_weight": "600",
+        "use_custom_fonts": false,
+        "heading_font": "assistant_n7",
+        "label_font": "assistant_n6",
+        "title": "Shop by Category",
+        "heading_size": "h1",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "cg_coffee_quiz": {
@@ -184,100 +303,12 @@
         "product_type": "Coffee Beans",
         "filter_keywords": "filter, فلتر",
         "espresso_keywords": "espresso, إسبريسو, اسبريسو",
-        "bg_color": "#EEF1F3",
-        "text_color": "#2F4858",
-        "accent_color": "#E0B15C",
-        "accent_text_color": "#1F313C",
+        "bg_color": "#eef1f3",
+        "text_color": "#2f4858",
+        "accent_color": "#e0b15c",
+        "accent_text_color": "#1f313c",
         "padding_top": 16,
         "padding_bottom": 8
-      }
-    },
-    "category_grid_JMXEdj": {
-      "type": "category-grid",
-      "blocks": {
-        "category_HkcCGQ": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Espresso_machine.webp",
-            "label": "Coffee Machine",
-            "link": "shopify://collections/coffee-machine"
-          }
-        },
-        "category_JJmCBp": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/c_6.png",
-            "label": "All Grinders",
-            "link": "shopify://collections/all-grinders"
-          }
-        },
-        "category_jQ9KGt": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Espresso_Tools_Collection_Image.webp",
-            "label": "Barista Tools",
-            "link": "shopify://collections/barista-tools"
-          }
-        },
-        "category_bpxVpd": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Brewing_Tools_image.webp",
-            "label": "Brewing Gears",
-            "link": "shopify://collections/brewing-gears"
-          }
-        },
-        "category_zDUKkG": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/c_1.png",
-            "label": "Coffee Beans | Coffee Gears",
-            "link": "shopify://collections/coffee-beans-coffee-gears"
-          }
-        },
-        "category_iQBdHG": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/VCF_image_1.jpg",
-            "label": "TimeMore",
-            "link": "shopify://collections/timemore"
-          }
-        },
-        "category_xcNaPz": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Cups_and_mug_photo.png",
-            "label": "Hario",
-            "link": "shopify://collections/hario"
-          }
-        },
-        "category_RQ8ewk": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Cleaning_Tools_Image.webp",
-            "label": "Urnex",
-            "link": "shopify://collections/urnex"
-          }
-        }
-      },
-      "block_order": [
-        "category_HkcCGQ",
-        "category_JJmCBp",
-        "category_jQ9KGt",
-        "category_bpxVpd",
-        "category_zDUKkG",
-        "category_iQBdHG",
-        "category_xcNaPz",
-        "category_RQ8ewk"
-      ],
-      "name": "Category Grid",
-      "settings": {
-        "title": "Shop by Category",
-        "tile_background": "#EEF1F3",
-        "heading_size": "h1",
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
       }
     },
     "collection_list_PdBPE4": {
@@ -393,9 +424,16 @@
         "color_scheme": "scheme-1",
         "show_view_all": true,
         "columns_mobile": "3",
-        "card_shape": "rounded",
-        "picture_fit": "cover",
         "swipe_on_mobile": true,
+        "auto_scroll": false,
+        "scroll_speed": 30,
+        "card_shape": "rounded",
+        "tile_radius": 16,
+        "tile_background": "#f4efe8",
+        "picture_fit": "cover",
+        "picture_padding": 10,
+        "tile_border": 0,
+        "tile_border_color": "#e3dacd",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -702,13 +740,16 @@
         "color_scheme": "",
         "show_view_all": true,
         "columns_mobile": "4",
+        "swipe_on_mobile": true,
         "auto_scroll": true,
         "scroll_speed": 25,
         "card_shape": "circle",
-        "tile_border": 2,
-        "tile_border_color": "#2F4858",
+        "tile_radius": 16,
+        "tile_background": "#f4efe8",
         "picture_fit": "cover",
-        "swipe_on_mobile": true,
+        "picture_padding": 10,
+        "tile_border": 2,
+        "tile_border_color": "#2f4858",
         "padding_top": 36,
         "padding_bottom": 36
       }

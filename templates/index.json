@@ -146,10 +146,10 @@
         "product_type": "Coffee Beans",
         "filter_keywords": "filter, فلتر",
         "espresso_keywords": "espresso, إسبريسو, اسبريسو",
-        "bg_color": "#f4f4f4",
-        "text_color": "#111111",
-        "accent_color": "#f97316",
-        "accent_text_color": "#111111",
+        "bg_color": "#EEF1F3",
+        "text_color": "#2F4858",
+        "accent_color": "#E0B15C",
+        "accent_text_color": "#1F313C",
         "padding_top": 16,
         "padding_bottom": 8
       }
@@ -235,7 +235,7 @@
       "name": "Category Grid",
       "settings": {
         "title": "Shop by Category",
-        "tile_background": "#F4EFE8",
+        "tile_background": "#EEF1F3",
         "heading_size": "h1",
         "color_scheme": "",
         "padding_top": 36,
@@ -668,7 +668,7 @@
         "scroll_speed": 25,
         "card_shape": "circle",
         "tile_border": 2,
-        "tile_border_color": "#000000",
+        "tile_border_color": "#2F4858",
         "picture_fit": "cover",
         "swipe_on_mobile": true,
         "padding_top": 36,

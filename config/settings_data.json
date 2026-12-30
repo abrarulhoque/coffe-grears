@@ -164,57 +164,57 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#F8F5EF",
           "background_gradient": "",
-          "text": "#111111",
-          "button": "#f97316",
-          "button_label": "#111111",
-          "secondary_button_label": "#111111",
-          "shadow": "#252525"
+          "text": "#2F4858",
+          "button": "#E0B15C",
+          "button_label": "#1F313C",
+          "secondary_button_label": "#2F4858",
+          "shadow": "#2F4858"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#111111",
-          "button": "#f97316",
-          "button_label": "#111111",
-          "secondary_button_label": "#111111",
-          "shadow": "#252525"
+          "text": "#2F4858",
+          "button": "#2F4858",
+          "button_label": "#F8F5EF",
+          "secondary_button_label": "#2F4858",
+          "shadow": "#2F4858"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#fff3e8",
+          "background": "#EEF1F3",
           "background_gradient": "",
-          "text": "#111111",
-          "button": "#f97316",
-          "button_label": "#111111",
-          "secondary_button_label": "#111111",
-          "shadow": "#252525"
+          "text": "#2F4858",
+          "button": "#E0B15C",
+          "button_label": "#1F313C",
+          "secondary_button_label": "#2F4858",
+          "shadow": "#2F4858"
         }
       },
       "scheme-4": {
         "settings": {
-          "background": "#f3f3f3",
+          "background": "#D7DDE0",
           "background_gradient": "",
-          "text": "#111111",
-          "button": "#111111",
-          "button_label": "#ffffff",
-          "secondary_button_label": "#111111",
-          "shadow": "#252525"
+          "text": "#2F4858",
+          "button": "#2F4858",
+          "button_label": "#FFFFFF",
+          "secondary_button_label": "#2F4858",
+          "shadow": "#2F4858"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#f97316",
+          "background": "#2F4858",
           "background_gradient": "",
-          "text": "#111111",
-          "button": "#111111",
-          "button_label": "#ffffff",
-          "secondary_button_label": "#111111",
-          "shadow": "#252525"
+          "text": "#F8F5EF",
+          "button": "#E0B15C",
+          "button_label": "#1F313C",
+          "secondary_button_label": "#F8F5EF",
+          "shadow": "#1E2F3A"
         }
       }
     }

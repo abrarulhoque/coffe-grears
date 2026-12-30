@@ -54,11 +54,11 @@
         "help"
       ],
       "settings": {
-        "bg_color": "#111111",
-        "text_color": "#e9e9e9",
-        "heading_color": "#ffffff",
-        "accent_color": "#f97316",
-        "button_text_color": "#111111",
+        "bg_color": "#2F4858",
+        "text_color": "#E4E9EC",
+        "heading_color": "#FFFFFF",
+        "accent_color": "#E0B15C",
+        "button_text_color": "#1F313C",
         "margin_top": 0,
         "show_newsletter": true,
         "news_heading": "Join Coffee Gears | انضم إلى كوفي جيرز",

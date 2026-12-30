@@ -17,28 +17,85 @@
   #cg-footer-{{ section.id }} .cgf__form button { border: 0; cursor: pointer; border-radius: 999px; padding: 1.2rem 2.4rem; font-weight: 700; font-size: 1.5rem; background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
   #cg-footer-{{ section.id }} .cgf__msg { width: 100%; font-size: 1.4rem; margin: 0; }
   #cg-footer-{{ section.id }} .cgf__cols { display: grid; grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, minmax(0, 1fr)); gap: 4rem; padding: 4.5rem 0; }
-  #cg-footer-{{ section.id }} .cgf__col h3 { margin: 0 0 1.6rem; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; color: {{ section.settings.heading_color }}; }
+  #cg-footer-{{ section.id }} .cgf__col h3 { margin: 0 0 1.6rem; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; color: {{ accent }}; }
   #cg-footer-{{ section.id }} .cgf__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; font-size: 1.5rem; opacity: .88; }
   #cg-footer-{{ section.id }} .cgf__col p { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.6; opacity: .88; }
   #cg-footer-{{ section.id }} .cgf__logo { display: block; max-width: 100%; }
   #cg-footer-{{ section.id }} .cgf__logo img { display: block; width: 100%; height: auto; }
   #cg-footer-{{ section.id }} .cgf__social { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
-  #cg-footer-{{ section.id }} .cgf__social a { width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
-  #cg-footer-{{ section.id }} .cgf__social a:hover { background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
+  #cg-footer-{{ section.id }} .cgf__social a { width: 4rem; height: 4rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: inherit; transition: transform .2s ease, opacity .2s ease; }
+  #cg-footer-{{ section.id }} .cgf__social a:hover { background: {{ accent }}; color: {{ section.settings.button_text_color }}; opacity: 1; transform: translateY(-2px); }
   #cg-footer-{{ section.id }} .cgf__social svg { width: 2rem; height: 2rem; fill: currentColor; }
   #cg-footer-{{ section.id }} .cgf__bottom { border-top: 1px solid rgba(255,255,255,.14); padding: 2.2rem 0 3rem; display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; justify-content: space-between; font-size: 1.3rem; opacity: .8; }
   #cg-footer-{{ section.id }} .cgf__legal { display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
   #cg-footer-{{ section.id }} .cgf__bottom p { margin: 0; }
+  #cg-footer-{{ section.id }} .cgf__trust { background: {{ section.settings.trust_bg }}; color: {{ section.settings.trust_text }}; }
+  #cg-footer-{{ section.id }} .cgf__trust-in { max-width: 120rem; margin: 0 auto; padding: 2.6rem 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  #cg-footer-{{ section.id }} .cgf__trust-item { display: flex; align-items: center; gap: 1.4rem; }
+  #cg-footer-{{ section.id }} .cgf__trust-icon { flex: 0 0 4.6rem; width: 4.6rem; height: 4.6rem; border-radius: 50%; display: grid; place-items: center; background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
+  #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 2.3rem; height: 2.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #cg-footer-{{ section.id }} .cgf__trust-title { margin: 0; font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
+  #cg-footer-{{ section.id }} .cgf__trust-text { margin: .2rem 0 0; font-size: 1.3rem; opacity: .8; line-height: 1.4; }
+  #cg-footer-{{ section.id }} .cgf__pay { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; list-style: none; margin: 0; padding: 0; }
+  #cg-footer-{{ section.id }} .cgf__pay svg { height: 2.4rem; width: auto; display: block; }
   @media screen and (max-width: 989px) {
     #cg-footer-{{ section.id }} .cgf__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
     #cg-footer-{{ section.id }} .cgf__col--brand { grid-column: 1 / -1; }
   }
   @media screen and (max-width: 749px) {
-    #cg-footer-{{ section.id }} .cgf__news h2 { font-size: 2.2rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.4rem; padding: 2.2rem 1.6rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-icon { flex-basis: 3.8rem; width: 3.8rem; height: 3.8rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 1.9rem; height: 1.9rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-title { font-size: 1.3rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-text { font-size: 1.15rem; }
+    #cg-footer-{{ section.id }} .cgf__news { gap: 1.4rem; padding: 3rem 0; }
+    #cg-footer-{{ section.id }} .cgf__news h2 { font-size: 1.9rem; }
+    #cg-footer-{{ section.id }} .cgf__news p { font-size: 1.3rem; }
+    #cg-footer-{{ section.id }} .cgf__form input { font-size: 1.3rem; padding: 0 1rem; }
+    #cg-footer-{{ section.id }} .cgf__form button { font-size: 1.3rem; padding: 1rem 1.8rem; }
+    #cg-footer-{{ section.id }} .cgf__cols { gap: 2.4rem 1.6rem; padding: 3.2rem 0; }
+    #cg-footer-{{ section.id }} .cgf__col h3 { font-size: 1.3rem; margin-bottom: 1.2rem; }
+    #cg-footer-{{ section.id }} .cgf__col ul { font-size: 1.3rem; gap: .8rem; }
+    #cg-footer-{{ section.id }} .cgf__col p { font-size: 1.3rem; }
+    #cg-footer-{{ section.id }} .cgf__bottom { font-size: 1.15rem; padding: 1.8rem 0 2.4rem; gap: 1rem 2rem; }
   }
 {%- endstyle -%}
 
 <footer id="cg-footer-{{ section.id }}" class="cgf">
+  {%- if section.settings.show_trust -%}
+    <div class="cgf__trust">
+      <div class="cgf__trust-in">
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign t_key = 'trust_' | append: i | append: '_title'
+            assign x_key = 'trust_' | append: i | append: '_text'
+            assign i_key = 'trust_' | append: i | append: '_icon'
+            assign t_title = section.settings[t_key]
+            assign t_text = section.settings[x_key]
+            assign t_icon = section.settings[i_key]
+          -%}
+          {%- if t_title != blank -%}
+            <div class="cgf__trust-item">
+              <span class="cgf__trust-icon" aria-hidden="true">
+                {%- case t_icon -%}
+                  {%- when 'truck' -%}<svg viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+                  {%- when 'shield' -%}<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+                  {%- when 'return' -%}<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+                  {%- when 'headset' -%}<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M20 20c0 1-1.5 2-4 2h-2"/></svg>
+                  {%- when 'coffee' -%}<svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>
+                  {%- else -%}<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+                {%- endcase -%}
+              </span>
+              <div>
+                <p class="cgf__trust-title">{{ t_title }}</p>
+                {%- if t_text != blank -%}<p class="cgf__trust-text">{{ t_text }}</p>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
   <div class="cgf__wrap">
     {%- if section.settings.show_newsletter -%}
       <div class="cgf__news">
@@ -107,6 +164,11 @@
         <p>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}</p>
         {%- if section.settings.legal_line != blank -%}<p style="margin-top:.4rem">{{ section.settings.legal_line }}</p>{%- endif -%}
       </div>
+      {%- if section.settings.show_payment_icons -%}
+        <ul class="cgf__pay" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
       {%- if section.settings.legal_menu != blank -%}
         <div class="cgf__legal">
           {%- for link in section.settings.legal_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
@@ -135,6 +197,23 @@
     { "type": "text", "id": "news_placeholder", "label": "Email field text", "default": "Email | البريد الإلكتروني" },
     { "type": "text", "id": "news_button", "label": "Button text", "default": "Subscribe | اشترك" },
     { "type": "text", "id": "news_success", "label": "Thank-you message", "default": "Thanks for subscribing! | شكراً لاشتراكك!" },
+    {"type": "header", "content": "Trust strip"},
+    {"type": "checkbox", "id": "show_trust", "label": "Show trust strip", "default": true},
+    {"type": "color", "id": "trust_bg", "label": "Trust strip background", "default": "#F8F5EF"},
+    {"type": "color", "id": "trust_text", "label": "Trust strip text", "default": "#2F4858"},
+    {"type": "select", "id": "trust_1_icon", "label": "Item 1 icon", "default": "truck", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "text", "id": "trust_1_title", "label": "Item 1 title", "default": "Fast delivery | توصيل سريع"},
+    {"type": "text", "id": "trust_1_text", "label": "Item 1 text", "default": "All over Kuwait"},
+    {"type": "select", "id": "trust_2_icon", "label": "Item 2 icon", "default": "shield", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "text", "id": "trust_2_title", "label": "Item 2 title", "default": "100% original | منتجات أصلية"},
+    {"type": "text", "id": "trust_2_text", "label": "Item 2 text", "default": "Official brands only"},
+    {"type": "select", "id": "trust_3_icon", "label": "Item 3 icon", "default": "return", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "text", "id": "trust_3_title", "label": "Item 3 title", "default": "14-day returns | استرجاع ١٤ يوم"},
+    {"type": "text", "id": "trust_3_text", "label": "Item 3 text", "default": "Easy exchange"},
+    {"type": "select", "id": "trust_4_icon", "label": "Item 4 icon", "default": "headset", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "text", "id": "trust_4_title", "label": "Item 4 title", "default": "Expert help | دعم الخبراء"},
+    {"type": "text", "id": "trust_4_text", "label": "Item 4 text", "default": "WhatsApp us anytime"},
+    {"type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons in bottom bar", "default": true},
     { "type": "header", "content": "Bottom bar" },
     { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Coffee Gears" },
     { "type": "text", "id": "legal_line", "label": "Extra line (company, licence number)", "info": "Optional. Leave empty to hide." },

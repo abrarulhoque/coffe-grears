@@ -28,55 +28,91 @@
     "slideshow_9KWh8y": {
       "type": "slideshow",
       "blocks": {
-        "slide_HLpp4U": {
+        "slide_cg_main": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Coffee_Gears_Hero_Banner.jpg",
+            "image": "shopify://shop_images/Slide_1_Premium_coffee_tools_1x_28b8a3c9-166e-4fb5-8cad-8560ce7ee401.png",
             "image_overlay_opacity": 0,
-            "heading": "Image slide",
+            "heading": "",
             "heading_size": "h1",
-            "subheading": "Tell your brand's story through images",
-            "button_label": "Button label",
-            "link": "",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/all",
             "button_style_secondary": false,
-            "show_text_box": true,
+            "show_text_box": false,
             "box_align": "middle-center",
             "text_alignment": "center",
             "text_alignment_mobile": "center",
             "color_scheme": "scheme-1"
           }
         },
-        "slide_myq9f9": {
+        "slide_cg_grinders": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Coffee_Gears_Hero_Banner_1.png",
+            "image": "shopify://shop_images/Slide_2_Grinders_1x_bbe31c94-6bf4-4b63-9baf-1f6d193c28d8.png",
             "image_overlay_opacity": 0,
             "heading": "",
             "heading_size": "h1",
             "subheading": "",
-            "button_label": "Buy now | اشتر الآن",
-            "link": "shopify://collections/all",
+            "button_label": "",
+            "link": "shopify://collections/coffee-grinders",
             "button_style_secondary": false,
             "show_text_box": false,
-            "box_align": "bottom-left",
+            "box_align": "middle-center",
             "text_alignment": "center",
             "text_alignment_mobile": "center",
             "color_scheme": "scheme-1"
           }
         },
-        "slide_b2x7k1": {
+        "slide_cg_beans": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Coffee_Gears_Hero_Banner.webp",
+            "image": "shopify://shop_images/Slide_3_Specialty_coffee_1x_e94435d6-59e2-42d7-9e33-7dc1abdad683.png",
             "image_overlay_opacity": 0,
             "heading": "",
             "heading_size": "h1",
             "subheading": "",
-            "button_label": "Buy now | اشتر الآن",
-            "link": "shopify://collections/all",
+            "button_label": "",
+            "link": "shopify://collections/coffee-beans-coffee-gears",
             "button_style_secondary": false,
             "show_text_box": false,
-            "box_align": "bottom-left",
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_cg_barista": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Slide_4_Barista_tools_1x_0e8eec17-0018-4b01-80ec-70af0d08070b.png",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/barista-tools",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_cg_xbloom": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Slide_5_xBloom_1x_d095499c-1a23-4a03-9541-0a0934519268.png",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/xbloom-xpod",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
             "text_alignment": "center",
             "text_alignment_mobile": "center",
             "color_scheme": "scheme-1"
@@ -84,20 +120,22 @@
         }
       },
       "block_order": [
-        "slide_HLpp4U",
-        "slide_myq9f9",
-        "slide_b2x7k1"
+        "slide_cg_main",
+        "slide_cg_grinders",
+        "slide_cg_beans",
+        "slide_cg_barista",
+        "slide_cg_xbloom"
       ],
       "name": "t:sections.slideshow.presets.name",
       "settings": {
-        "layout": "grid",
+        "layout": "full_bleed",
         "slide_height": "small",
         "slider_visual": "dots",
         "auto_rotate": true,
         "change_slides_speed": 5,
         "image_behavior": "none",
-        "show_text_below": true,
-        "accessibility_info": "Slideshow about Coffee Gears"
+        "show_text_below": false,
+        "accessibility_info": "Coffee Gears offers"
       }
     },
     "cg_coffee_quiz": {

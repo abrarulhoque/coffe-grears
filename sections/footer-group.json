@@ -21,7 +21,7 @@
         "brand": {
           "type": "brand",
           "settings": {
-            "logo": "shopify://shop_images/Gear_Engine_Logo_1.png",
+            "logo": "shopify://shop_images/coffee-gears-logo-slate.png",
             "logo_white": true,
             "logo_width": 200,
             "about": "Premium coffee tools in Kuwait",

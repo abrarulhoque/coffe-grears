@@ -23,7 +23,7 @@
           "settings": {
             "logo": "shopify://shop_images/coffee-gears-logo-slate.png",
             "logo_white": true,
-            "logo_width": 200,
+            "logo_width":150,
             "about": "Premium coffee tools in Kuwait",
             "instagram": "https://www.instagram.com/coffeegears.kw",
             "tiktok": "",
@@ -37,7 +37,7 @@
           "type": "links",
           "settings": {
             "heading": "Shop | تسوّق",
-            "menu": "header-menu"
+            "menu":"footer-shop"
           }
         },
         "help": {
@@ -81,7 +81,7 @@
         "legal_line": "",
         "legal_menu": "",
         "show_trust": false,
-        "show_payment_icons": false
+        "show_payment_icons":true
       }
     }
   },

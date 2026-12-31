@@ -17,8 +17,8 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to Coffee Gears",
-            "link": ""
+            "text": "New stock arriving soon – message us on WhatsApp | بضاعة جديدة قريباً – تواصل معنا عبر واتساب",
+            "link": "https://wa.me/96598923898"
           }
         }
       },

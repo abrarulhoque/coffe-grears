@@ -1,5 +1,14 @@
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .cg-marquee { overflow: hidden; width: 100%; }
+  .cg-marquee__track { display: flex; align-items: center; width: max-content; animation: cgMarquee var(--cg-speed, 25s) linear infinite; }
+  .cg-marquee:hover .cg-marquee__track { animation-play-state: paused; }
+  .cg-marquee__item { white-space: nowrap; margin: 0; padding: 1rem 0; }
+  .cg-marquee__dot { margin: 0 2.8rem; color: #E0B15C; font-size: 1.1rem; }
+  @keyframes cgMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .cg-marquee__track { animation: none; } }
+{%- endstyle -%}
 
 {%- liquid
   assign social_icons = true
@@ -39,12 +48,23 @@
               class="announcement-bar__link link link--text focus-inset animate-arrow"
             >
           {%- endif -%}
+          {%- if section.settings.scroll_text -%}
+            <div class="cg-marquee" style="--cg-speed: {{ section.settings.scroll_speed }}s;">
+              <div class="cg-marquee__track">
+                {%- for i in (1..4) -%}
+                  <span class="cg-marquee__item h5"{% if i > 1 %} aria-hidden="true"{% endif %}>{{ section.blocks.first.settings.text | escape }}</span>
+                  <span class="cg-marquee__dot" aria-hidden="true">&#10022;</span>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- else -%}
           <p class="announcement-bar__message h5">
             <span>{{ section.blocks.first.settings.text | escape }}</span>
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}
           </p>
+          {%- endif -%}
           {%- if section.blocks.first.settings.link != blank -%}
             </a>
           {%- endif -%}
@@ -171,6 +191,22 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "scroll_text",
+      "label": "Scroll announcement text (moving)",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "label": "Scroll speed (seconds per loop)",
+      "default": 25
+    },
     {
       "type": "checkbox",
       "id": "auto_rotate",

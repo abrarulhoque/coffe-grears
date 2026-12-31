@@ -4,10 +4,10 @@
   .cg-marquee { overflow: hidden; width: 100%; }
   .cg-marquee__track { display: flex; align-items: center; width: max-content; animation: cgMarquee var(--cg-speed, 25s) linear infinite; }
   .cg-marquee:hover .cg-marquee__track { animation-play-state: paused; }
-  .cg-marquee .cg-marquee__item { white-space: nowrap; margin: 0; padding: .7rem 0; font-size: 1.2rem; letter-spacing: .04rem; }
+  .cg-marquee .cg-marquee__item { white-space: nowrap; margin: 0; padding: .6rem 0; font-size: 1.05rem; letter-spacing: .04rem; }
   #shopify-section-{{ section.id }} .utility-bar > .page-width { max-width: none; padding-left: 0; padding-right: 0; }
   #shopify-section-{{ section.id }} .announcement-bar { padding: 0; }
-  @media screen and (max-width: 749px) { .cg-marquee .cg-marquee__item { font-size: 1.1rem; } }
+  @media screen and (max-width: 749px) { .cg-marquee .cg-marquee__item { font-size: 1rem; } }
   .cg-marquee__dot { margin: 0 2.4rem; color: #E0B15C; font-size: 1rem; }
   @keyframes cgMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .cg-marquee__track { animation: none; } }

@@ -1,7 +1,10 @@
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {%- style -%}
-  .cg-marquee { overflow: hidden; width: 100%; }
+  .cg-marquee { overflow: hidden; width: 100%; max-width: 100vw; min-width: 0; contain: paint; }
+  #shopify-section-{{ section.id }}, #shopify-section-{{ section.id }} .utility-bar { overflow: hidden; max-width: 100vw; }
+  #shopify-section-{{ section.id }} .utility-bar__grid, #shopify-section-{{ section.id }} .announcement-bar, #shopify-section-{{ section.id }} .announcement-bar__link { min-width: 0; max-width: 100%; overflow: hidden; display: block; }
+  html, body { overflow-x: clip; }
   .cg-marquee__track { display: flex; align-items: center; width: max-content; animation: cgMarquee var(--cg-speed, 25s) linear infinite; }
   .cg-marquee:hover .cg-marquee__track { animation-play-state: paused; }
   .cg-marquee .cg-marquee__item { white-space: nowrap; margin: 0; padding: .6rem 0; font-size: 1.05rem; letter-spacing: .04rem; }

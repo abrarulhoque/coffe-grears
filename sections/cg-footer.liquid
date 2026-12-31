@@ -29,13 +29,28 @@
   #cg-footer-{{ section.id }} .cgf__bottom { border-top: 1px solid rgba(255,255,255,.14); padding: 1.4rem 0 1.8rem; display: flex; flex-wrap: wrap; gap: 1.2rem 3rem; justify-content: space-between; font-size: 1.3rem; opacity: .8; }
   #cg-footer-{{ section.id }} .cgf__legal { display: flex; flex-wrap: wrap; gap: .6rem 2rem; }
   #cg-footer-{{ section.id }} .cgf__bottom p { margin: 0; }
-  #cg-footer-{{ section.id }} .cgf__trust { background: {{ section.settings.trust_bg }}; color: {{ section.settings.trust_text }}; }
-  #cg-footer-{{ section.id }} .cgf__trust-in { max-width: 120rem; margin: 0 auto; padding: 2.6rem 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
-  #cg-footer-{{ section.id }} .cgf__trust-item { display: flex; align-items: center; gap: 1.4rem; }
-  #cg-footer-{{ section.id }} .cgf__trust-icon { flex: 0 0 4.6rem; width: 4.6rem; height: 4.6rem; border-radius: 50%; display: grid; place-items: center; background: {{ accent }}; color: {{ section.settings.button_text_color }}; }
-  #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 2.3rem; height: 2.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  #cg-footer-{{ section.id }} .cgf__trust-title { margin: 0; font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
-  #cg-footer-{{ section.id }} .cgf__trust-text { margin: .2rem 0 0; font-size: 1.3rem; opacity: .8; line-height: 1.4; }
+  #cg-footer-{{ section.id }} .cgf__trust { background: {{ section.settings.trust_bg }}; color: {{ section.settings.trust_text }}; border-top: 1px solid #D7DDE0; }
+  #cg-footer-{{ section.id }} .cgf__trust-in { max-width: 120rem; margin: 0 auto; padding: 2.2rem 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #cg-footer-{{ section.id }} .cgf__trust-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .8rem; padding: 0 1rem; border-right: 1px solid #D7DDE0; }
+  #cg-footer-{{ section.id }} .cgf__trust-item:last-child { border-right: 0; }
+  #cg-footer-{{ section.id }} .cgf__trust-icon { position: relative; width: 5.6rem; height: 4.4rem; display: grid; place-items: center; color: {{ accent }}; overflow: hidden; }
+  #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #cg-footer-{{ section.id }} .cgf__trust-title { margin: 0; font-weight: 600; font-size: 1.4rem; line-height: 1.3; }
+  #cg-footer-{{ section.id }} .cgf__trust-text { margin: .2rem 0 0; font-size: 1.2rem; opacity: .8; line-height: 1.4; }
+  #cg-footer-{{ section.id }} .cgf__sp { position: absolute; left: .2rem; height: .2rem; border-radius: .2rem; background: {{ section.settings.trust_text }}; animation: cgfZoom .8s linear infinite; }
+  #cg-footer-{{ section.id }} .cgf__sp--1 { top: 1.5rem; width: .8rem; }
+  #cg-footer-{{ section.id }} .cgf__sp--2 { top: 2.1rem; width: 1.1rem; animation-delay: .27s; }
+  #cg-footer-{{ section.id }} .cgf__sp--3 { top: 2.7rem; width: .7rem; animation-delay: .54s; }
+  #cg-footer-{{ section.id }} .cgf__ani--ride svg { animation: cgfRide .4s ease-in-out infinite alternate; }
+  #cg-footer-{{ section.id }} .cgf__ani--bounce svg { animation: cgfBounce 1.2s ease-in-out infinite; }
+  #cg-footer-{{ section.id }} .cgf__ani--slide svg { animation: cgfSlide 1.6s ease-in-out infinite; }
+  #cg-footer-{{ section.id }} .cgf__ani--shine svg { animation: cgfShine 2s ease-in-out infinite; }
+  @keyframes cgfZoom { 0% { transform: translateX(.8rem); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-1rem); opacity: 0; } }
+  @keyframes cgfRide { from { transform: translateX(.9rem); } to { transform: translate(.9rem, -.2rem) rotate(-4deg); } }
+  @keyframes cgfBounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-.5rem); } 60% { transform: translateY(0); } 70% { transform: translateY(-.2rem); } }
+  @keyframes cgfSlide { 0%, 100% { transform: translateX(.4rem); } 50% { transform: translateX(-.4rem); } }
+  @keyframes cgfShine { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  @media (prefers-reduced-motion: reduce) { #cg-footer-{{ section.id }} .cgf__trust-icon svg, #cg-footer-{{ section.id }} .cgf__sp { animation: none; } #cg-footer-{{ section.id }} .cgf__ani--ride svg { transform: translateX(.9rem); } }
   #cg-footer-{{ section.id }} .cgf__pay { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; list-style: none; margin: 0; padding: 0; }
   #cg-footer-{{ section.id }} .cgf__pay svg { height: 2.4rem; width: auto; display: block; }
   #cg-footer-{{ section.id }} .cgf__knet { display: flex; align-items: center; height: 2.4rem; padding: 0 .8rem; border-radius: .4rem; background: #fff; color: #00559E; font-weight: 800; font-size: 1.1rem; letter-spacing: .04em; }
@@ -44,11 +59,12 @@
     #cg-footer-{{ section.id }} .cgf__col--brand { grid-column: 1 / -1; }
   }
   @media screen and (max-width: 749px) {
-    #cg-footer-{{ section.id }} .cgf__trust-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 1.4rem; padding: 2.2rem 1.6rem; }
-    #cg-footer-{{ section.id }} .cgf__trust-icon { flex-basis: 3.8rem; width: 3.8rem; height: 3.8rem; }
-    #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 1.9rem; height: 1.9rem; }
-    #cg-footer-{{ section.id }} .cgf__trust-title { font-size: 1.3rem; }
-    #cg-footer-{{ section.id }} .cgf__trust-text { font-size: 1.15rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-in { padding: 1.6rem .4rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-item { padding: 0 .4rem; gap: .5rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-icon { width: 4.6rem; height: 3.6rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-icon svg { width: 2.5rem; height: 2.5rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-title { font-size: 1.1rem; }
+    #cg-footer-{{ section.id }} .cgf__trust-text { font-size: 1rem; }
     #cg-footer-{{ section.id }} .cgf__news { gap: 1.4rem; padding: 3rem 0; }
     #cg-footer-{{ section.id }} .cgf__news h2 { font-size: 1.9rem; }
     #cg-footer-{{ section.id }} .cgf__news p { font-size: 1.3rem; }
@@ -77,11 +93,27 @@
           -%}
           {%- if t_title != blank -%}
             <div class="cgf__trust-item">
-              <span class="cgf__trust-icon" aria-hidden="true">
+              {%- liquid
+                assign t_ani = ''
+                case t_icon
+                  when 'motorbike', 'truck'
+                    assign t_ani = 'ride'
+                  when 'gift'
+                    assign t_ani = 'bounce'
+                  when 'return'
+                    assign t_ani = 'slide'
+                  when 'shield'
+                    assign t_ani = 'shine'
+                endcase
+              -%}
+              <span class="cgf__trust-icon{% if t_ani != '' %} cgf__ani--{{ t_ani }}{% endif %}" aria-hidden="true">
+                {%- if t_ani == 'ride' -%}<span class="cgf__sp cgf__sp--1"></span><span class="cgf__sp cgf__sp--2"></span><span class="cgf__sp cgf__sp--3"></span>{%- endif -%}
                 {%- case t_icon -%}
+                  {%- when 'motorbike' -%}<svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="3"/><circle cx="19" cy="16" r="3"/><path d="M7.5 14h5l4 -4h-10.5m1.5 4l4 -4"/><path d="M13 6h2l1.5 3l2 4"/></svg>
+                  {%- when 'gift' -%}<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5"/></svg>
+                  {%- when 'return' -%}<svg viewBox="0 0 24 24"><path d="M9 14l-4 -4l4 -4"/><path d="M5 10h11a4 4 0 1 1 0 8h-1"/></svg>
+                  {%- when 'shield' -%}<svg viewBox="0 0 24 24"><path d="M9 12l2 2l4 -4"/><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></svg>
                   {%- when 'truck' -%}<svg viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
-                  {%- when 'shield' -%}<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-                  {%- when 'return' -%}<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
                   {%- when 'headset' -%}<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M20 20c0 1-1.5 2-4 2h-2"/></svg>
                   {%- when 'coffee' -%}<svg viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>
                   {%- else -%}<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
@@ -204,16 +236,16 @@
     {"type": "checkbox", "id": "show_trust", "label": "Show trust strip", "default": true},
     {"type": "color", "id": "trust_bg", "label": "Trust strip background", "default": "#F8F5EF"},
     {"type": "color", "id": "trust_text", "label": "Trust strip text", "default": "#2F4858"},
-    {"type": "select", "id": "trust_1_icon", "label": "Item 1 icon", "default": "truck", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "select", "id": "trust_1_icon", "label": "Item 1 icon", "default": "truck", "options": [{"value": "motorbike", "label": "Fast delivery (moving)"}, {"value": "gift", "label": "Gift"}, {"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
     {"type": "text", "id": "trust_1_title", "label": "Item 1 title", "default": "Fast delivery | توصيل سريع"},
     {"type": "text", "id": "trust_1_text", "label": "Item 1 text", "default": "All over Kuwait"},
-    {"type": "select", "id": "trust_2_icon", "label": "Item 2 icon", "default": "shield", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "select", "id": "trust_2_icon", "label": "Item 2 icon", "default": "shield", "options": [{"value": "motorbike", "label": "Fast delivery (moving)"}, {"value": "gift", "label": "Gift"}, {"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
     {"type": "text", "id": "trust_2_title", "label": "Item 2 title", "default": "100% original | منتجات أصلية"},
     {"type": "text", "id": "trust_2_text", "label": "Item 2 text", "default": "Official brands only"},
-    {"type": "select", "id": "trust_3_icon", "label": "Item 3 icon", "default": "return", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "select", "id": "trust_3_icon", "label": "Item 3 icon", "default": "return", "options": [{"value": "motorbike", "label": "Fast delivery (moving)"}, {"value": "gift", "label": "Gift"}, {"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
     {"type": "text", "id": "trust_3_title", "label": "Item 3 title", "default": "14-day returns | استرجاع ١٤ يوم"},
     {"type": "text", "id": "trust_3_text", "label": "Item 3 text", "default": "Easy exchange"},
-    {"type": "select", "id": "trust_4_icon", "label": "Item 4 icon", "default": "headset", "options": [{"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
+    {"type": "select", "id": "trust_4_icon", "label": "Item 4 icon", "default": "headset", "options": [{"value": "motorbike", "label": "Fast delivery (moving)"}, {"value": "gift", "label": "Gift"}, {"value": "truck", "label": "Delivery"}, {"value": "shield", "label": "Shield"}, {"value": "return", "label": "Return"}, {"value": "headset", "label": "Support"}, {"value": "coffee", "label": "Coffee"}, {"value": "card", "label": "Payment"}]},
     {"type": "text", "id": "trust_4_title", "label": "Item 4 title", "default": "Expert help | دعم الخبراء"},
     {"type": "text", "id": "trust_4_text", "label": "Item 4 text", "default": "WhatsApp us anytime"},
     {"type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons in bottom bar", "default": true},

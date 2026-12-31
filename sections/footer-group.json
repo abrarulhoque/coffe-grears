@@ -23,7 +23,7 @@
           "settings": {
             "logo": "shopify://shop_images/coffee-gears-logo-slate.png",
             "logo_white": true,
-            "logo_width":150,
+            "logo_width": 150,
             "about": "Premium coffee tools in Kuwait",
             "instagram": "https://www.instagram.com/coffeegears.kw",
             "tiktok": "",
@@ -37,7 +37,7 @@
           "type": "links",
           "settings": {
             "heading": "Shop | تسوّق",
-            "menu":"footer-shop"
+            "menu": "footer-shop"
           }
         },
         "help": {
@@ -80,8 +80,22 @@
         "copyright": "Coffee Gears",
         "legal_line": "",
         "legal_menu": "",
-        "show_trust": false,
-        "show_payment_icons":true
+        "show_trust": true,
+        "show_payment_icons": true,
+        "trust_bg": "#F8F5EF",
+        "trust_text": "#2F4858",
+        "trust_1_icon": "motorbike",
+        "trust_1_title": "Fast delivery",
+        "trust_1_text": "",
+        "trust_2_icon": "gift",
+        "trust_2_title": "Free delivery 20 KD+",
+        "trust_2_text": "",
+        "trust_3_icon": "return",
+        "trust_3_title": "14-day returns",
+        "trust_3_text": "",
+        "trust_4_icon": "shield",
+        "trust_4_title": "Official warranty",
+        "trust_4_text": ""
       }
     }
   },

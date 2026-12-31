@@ -1,29 +1,5 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
-  {%- comment -%} Organization & Site Name JSON-LD for Coffee Gears {%- endcomment -%}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Coffee Gears",
-  "url": "https://coffeegearskw.com/",
-  "logo": "{{ settings.logo | image_url: width: 512 | prepend: 'https:' }}",
-  "sameAs": [
-    "https://www.instagram.com/yourhandle", 
-    "https://www.facebook.com/yourhandle"
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "url": "https://coffeegearskw.com/",
-  "name": "Coffee Gears",
-  "alternateName": ["Coffee Gears KW","CoffeeGearsKW"]
-}
-</script>
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -51,6 +27,7 @@
     {% endif %}
 
     {% render 'meta-tags' %}
+    {% render 'organization-schema' %}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>

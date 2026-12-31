@@ -477,7 +477,20 @@
         "full_width": true,
         "padding_top": 28,
         "padding_bottom": 12
-      }
+      },
+      "blocks": {
+        "main_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Coffee Gear, Barista Tools &amp; Specialty Beans in Kuwait",
+            "main_heading": true,
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "main_heading"
+      ]
     },
     "brewing_method_Lrhnkg": {
       "type": "brewing-method",
@@ -758,11 +771,11 @@
   "order": [
     "value_hero_pRJUFL",
     "slideshow_9KWh8y",
+    "rich_text",
     "category_grid_JMXEdj",
     "cg_coffee_quiz",
     "collection_list_PdBPE4",
     "featured_collection_TbWhk3",
-    "rich_text",
     "brewing_method_Lrhnkg",
     "education_guides_Ud6Exz",
     "reviews_social_MiJ8R3",

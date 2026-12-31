@@ -1,0 +1,34 @@
+{%- comment -%} One Organization record on every page, plus the WebSite record on the homepage. {%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": {{ shop.url | append: '/#organization' | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | append: '/' | json }},
+    {%- if settings.logo != blank %}
+    "logo": {{ settings.logo | image_url: width: 512 | prepend: 'https:' | json }},
+    {%- endif %}
+    "email": "info@coffeegearskw.com",
+    "telephone": "+96598923898",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Al Rai",
+      "addressCountry": "KW"
+    },
+    "sameAs": ["https://www.instagram.com/coffeegears.kw"]
+  }
+</script>
+{%- if request.page_type == 'index' %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": {{ shop.url | append: '/#website' | json }},
+    "url": {{ shop.url | append: '/' | json }},
+    "name": {{ shop.name | json }},
+    "alternateName": ["Coffee Gears KW", "CoffeeGearsKW"],
+    "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} }
+  }
+</script>
+{%- endif %}

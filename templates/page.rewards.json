@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "rewards": {
+      "type": "cg-rewards",
+      "blocks": {
+        "r1": { "type": "reward", "settings": { "reward": "1.500 KD", "points": 500 } },
+        "r2": { "type": "reward", "settings": { "reward": "3.000 KD", "points": 1000 } },
+        "r3": { "type": "reward", "settings": { "reward": "7.000 KD", "points": 2000 } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": {}
+    }
+  },
+  "order": ["rewards"]
+}

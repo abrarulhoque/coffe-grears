@@ -144,7 +144,7 @@
         "category_HkcCGQ": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Espresso_machine.webp",
+            "image": "shopify://shop_images/326af2ae0ff6499c30ac663012b0fc2c.jpg",
             "label": "Coffee Machine",
             "link": "shopify://collections/coffee-machine",
             "tile_background": ""
@@ -153,7 +153,7 @@
         "category_JJmCBp": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/c_6.png",
+            "image": "shopify://shop_images/image_2bd29e32-2cd8-420e-8448-72bdb143d620.jpg",
             "label": "All Grinders",
             "link": "shopify://collections/all-grinders",
             "tile_background": ""
@@ -162,7 +162,7 @@
         "category_jQ9KGt": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Espresso_Tools_Collection_Image.webp",
+            "image": "shopify://shop_images/image_15f21ad0-97fb-4e68-ba91-b81b9e41ba89.jpg",
             "label": "Barista Tools",
             "link": "shopify://collections/barista-tools",
             "tile_background": ""
@@ -171,7 +171,7 @@
         "category_bpxVpd": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Brewing_Tools_image.webp",
+            "image": "shopify://shop_images/HarioV60RangeCoffeeServer01360mlheat-resistantglassJapanesepour-overcoffeeserverwithergonomichandle.png",
             "label": "Brewing Gears",
             "link": "shopify://collections/brewing-gears",
             "tile_background": ""
@@ -180,7 +180,7 @@
         "category_zDUKkG": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/c_1.png",
+            "image": "shopify://shop_images/13.jpg",
             "label": "Coffee Beans | Coffee Gears",
             "link": "shopify://collections/coffee-beans-coffee-gears",
             "tile_background": ""
@@ -189,7 +189,7 @@
         "category_iQBdHG": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/VCF_image_1.jpg",
+            "image": "shopify://shop_images/image_3079e5f3-0a36-4185-8de9-c8a04eabd885.jpg",
             "label": "TimeMore",
             "link": "shopify://collections/timemore",
             "tile_background": ""
@@ -198,7 +198,7 @@
         "category_xcNaPz": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Cups_and_mug_photo.png",
+            "image": "shopify://shop_images/image_1d90d631-c27a-45a3-bec0-0b3a7607308d.jpg",
             "label": "Hario",
             "link": "shopify://collections/hario",
             "tile_background": ""
@@ -207,7 +207,7 @@
         "category_RQ8ewk": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Cleaning_Tools_Image.webp",
+            "image": "shopify://shop_images/Urnex_Cafiza_1.webp",
             "label": "Urnex",
             "link": "shopify://collections/urnex",
             "tile_background": ""
@@ -226,7 +226,7 @@
       ],
       "name": "Category Grid",
       "settings": {
-        "tile_background": "#eef1f3",
+        "tile_background": "#ffffff",
         "heading_color": "#2b3150",
         "heading_size_px": 26,
         "heading_align": "center",
@@ -236,8 +236,8 @@
         "tile_max_width": 300,
         "image_scale": 100,
         "image_blend": false,
-        "border_width": 0,
-        "border_color": "#e3dacd",
+        "border_width": 1,
+        "border_color": "#D7DDE0",
         "hover_lift": true,
         "columns_desktop": 8,
         "columns_mobile": 4,

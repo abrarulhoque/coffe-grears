@@ -1,0 +1,133 @@
+{%- comment -%}
+  Coffee Gears Rewards: points with no app.
+  Balance = (total spent in KD x points per KD) + welcome points
+            + customer metafield rewards.bonus_points
+            - customer metafield rewards.points_used
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign balance = 0
+  if customer
+    assign bonus = customer.metafields.rewards.bonus_points.value | default: 0 | plus: 0
+    assign used = customer.metafields.rewards.points_used.value | default: 0 | plus: 0
+    assign earned = customer.total_spent | times: s.points_per_kd | divided_by: 100
+    assign balance = earned | plus: s.welcome_points | plus: bonus | minus: used | at_least: 0 | floor
+  endif
+  assign login_url = routes.storefront_login_url | default: routes.account_login_url
+-%}
+{%- style -%}
+  .section-{{ section.id }}-padding { padding-top: {{ s.padding_top | times: 0.75 | round: 0 }}px; padding-bottom: {{ s.padding_bottom | times: 0.75 | round: 0 }}px; }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding { padding-top: {{ s.padding_top }}px; padding-bottom: {{ s.padding_bottom }}px; }
+  }
+  .cg-rewards h1, .cg-rewards h2, .cg-rewards p { margin: 0; }
+  .cg-rewards__pair { display: grid; gap: 0.8rem 4rem; }
+  .cg-rewards__balance { margin: 3.2rem 0 4.8rem; padding: 2.4rem; border: 0.1rem solid rgba(var(--color-foreground), 0.2); display: grid; gap: 1.6rem; }
+  .cg-rewards__points { font-size: 5.6rem; line-height: 1; font-weight: 700; color: rgb(var(--color-foreground)); font-variant-numeric: tabular-nums; }
+  .cg-rewards__balance .button { justify-self: start; }
+  .cg-rewards__block { margin-top: 4.8rem; }
+  .cg-rewards__block > .cg-rewards__pair { margin-bottom: 1.6rem; }
+  .cg-rewards__list { list-style: none; margin: 0; padding: 0; }
+  .cg-rewards__row { display: grid; gap: 1.2rem; padding: 2rem 0; border-top: 0.1rem solid rgba(var(--color-foreground), 0.15); }
+  .cg-rewards__row:last-child { border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.15); }
+  .cg-rewards__value { font-size: 2.2rem; font-weight: 700; color: rgb(var(--color-foreground)); }
+  .cg-rewards progress { width: 100%; height: 0.8rem; accent-color: rgb(var(--color-button)); }
+  .cg-rewards__terms { margin-top: 4.8rem; }
+  @media screen and (min-width: 750px) {
+    .cg-rewards__pair { grid-template-columns: 1fr 1fr; }
+    .cg-rewards__row { grid-template-columns: 1fr 1fr 1.4fr; align-items: center; }
+    .cg-rewards__balance { padding: 4rem; }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ s.color_scheme }} gradient">
+  <div class="cg-rewards page-width section-{{ section.id }}-padding">
+    <div class="cg-rewards__pair">
+      <h1 class="h1">{{ s.heading_en | escape }}</h1>
+      <p class="h1" lang="ar" dir="rtl">{{ s.heading_ar | escape }}</p>
+      <div class="rte">{{ s.intro_en }}</div>
+      <div class="rte" lang="ar" dir="rtl">{{ s.intro_ar }}</div>
+    </div>
+
+    <div class="cg-rewards__balance">
+      {%- if customer -%}
+        <p>{{ s.balance_label | escape }}</p>
+        <p class="cg-rewards__points">{{ balance }}</p>
+      {%- else -%}
+        <p>{{ s.login_text | escape }}</p>
+        <a class="button" href="{{ login_url }}">{{ s.login_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="cg-rewards__block">
+      <div class="cg-rewards__pair">
+        <h2 class="h2">{{ s.rewards_heading_en | escape }}</h2>
+        <p class="h2" lang="ar" dir="rtl">{{ s.rewards_heading_ar | escape }}</p>
+      </div>
+      <ul class="cg-rewards__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign needed = block.settings.points -%}
+          <li class="cg-rewards__row" {{ block.shopify_attributes }}>
+            <p class="cg-rewards__value" dir="ltr">{{ block.settings.reward | escape }}</p>
+            <p>{{ needed }} {{ s.points_word | escape }}</p>
+            {%- if customer and balance >= needed -%}
+              {%- capture message -%}{{ s.redeem_message }} {{ block.settings.reward }} ({{ needed }}){%- endcapture -%}
+              <a class="button" href="{{ s.whatsapp }}?text={{ message | url_encode }}" target="_blank" rel="noopener">{{ s.redeem_label | escape }}</a>
+            {%- elsif customer -%}
+              <div>
+                <progress max="{{ needed }}" value="{{ balance }}" aria-label="{{ block.settings.reward | escape }}"></progress>
+                <p>{{ needed | minus: balance }} {{ s.to_go_label | escape }}</p>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    <div class="cg-rewards__pair cg-rewards__terms">
+      <div class="rte">{{ s.terms_en }}</div>
+      <div class="rte" lang="ar" dir="rtl">{{ s.terms_ar }}</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rewards points",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Points rules" },
+    { "type": "number", "id": "points_per_kd", "label": "Points per KD spent", "default": 10 },
+    { "type": "number", "id": "welcome_points", "label": "Welcome points", "default": 100 },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp link", "default": "https://wa.me/96598923898" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "heading_en", "label": "Heading (English)", "default": "Coffee Gears Rewards" },
+    { "type": "text", "id": "heading_ar", "label": "Heading (Arabic)", "default": "مكافآت Coffee Gears" },
+    { "type": "richtext", "id": "intro_en", "label": "Introduction (English)", "default": "<p>Earn 10 points for every KD you spend, plus 100 points when you join.</p>" },
+    { "type": "richtext", "id": "intro_ar", "label": "Introduction (Arabic)", "default": "<p>اكسب 10 نقاط مقابل كل دينار تنفقه، و100 نقطة عند انضمامك.</p>" },
+    { "type": "text", "id": "balance_label", "label": "Balance label", "default": "Your points | رصيد نقاطك" },
+    { "type": "text", "id": "login_text", "label": "Logged-out text", "default": "Log in or create an account to see your points | سجّل الدخول أو أنشئ حساباً لمشاهدة نقاطك" },
+    { "type": "text", "id": "login_label", "label": "Log in button", "default": "Log in | تسجيل الدخول" },
+    { "type": "text", "id": "rewards_heading_en", "label": "Rewards heading (English)", "default": "Your points buy store credit" },
+    { "type": "text", "id": "rewards_heading_ar", "label": "Rewards heading (Arabic)", "default": "استبدل نقاطك برصيد في المتجر" },
+    { "type": "text", "id": "points_word", "label": "Word for points", "default": "points | نقطة" },
+    { "type": "text", "id": "to_go_label", "label": "Points remaining label", "default": "points to go | نقطة متبقية" },
+    { "type": "text", "id": "redeem_label", "label": "Redeem button", "default": "Redeem on WhatsApp | استبدل عبر واتساب" },
+    { "type": "text", "id": "redeem_message", "label": "WhatsApp message", "default": "Hello, I would like to redeem my points. مرحباً، أرغب في استبدال نقاطي:" },
+    { "type": "richtext", "id": "terms_en", "label": "Terms (English)", "default": "<p>Points are based on what you have paid, after refunds. We check your balance, then add the credit to your account. Credit can be used at checkout when you are logged in and cannot be exchanged for cash.</p>" },
+    { "type": "richtext", "id": "terms_ar", "label": "Terms (Arabic)", "default": "<p>تُحتسب النقاط على المبلغ المدفوع بعد خصم المبالغ المستردة. نراجع رصيدك ثم نضيف الرصيد إلى حسابك. يمكنك استخدامه عند الدفع بعد تسجيل الدخول، ولا يُستبدل نقداً.</p>" },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 52 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 60 }
+  ],
+  "blocks": [
+    { "type": "reward", "name": "Reward", "settings": [
+      { "type": "text", "id": "reward", "label": "Reward", "default": "1.500 KD" },
+      { "type": "number", "id": "points", "label": "Points needed", "default": 500 }
+    ] }
+  ]
+}
+{% endschema %}
